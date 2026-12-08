@@ -127,7 +127,7 @@ export default function FranchiseDashboardPage() {
                     <Link href={`/franchise/cards?created_by=${s.id}`} className="font-medium text-foreground hover:underline">
                       {s.name}
                     </Link>
-                    {s.status !== "active" && <StatusPill tone="danger" className="ml-2">Suspended</StatusPill>}
+                    {s.removed ? <StatusPill tone="neutral" className="ml-2">Removed</StatusPill> : s.status !== "active" && <StatusPill tone="danger" className="ml-2">Suspended</StatusPill>}
                   </td>
                   <td className="px-5 py-3 text-muted-foreground">{commissionLabel(s.commission_type, s.commission_value)}</td>
                   <td className="px-5 py-3">{s.cards}</td>

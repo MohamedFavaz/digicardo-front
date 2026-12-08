@@ -6,6 +6,7 @@ import { ConsolePage, DataTable, EmptyState, PageHeader, Panel, StatCard, Status
 import { OpenPanelButton } from "@/components/admin/OpenPanelButton";
 import { FranchisePricing, franchisePaysLabel, type FranchisePayMode } from "@/components/admin/FranchisePricing";
 import { AgentSitePanel } from "@/components/admin/AgentSitePanel";
+import { FranchisePaymentsPanel, dueLabel, type FranchiseBilling } from "@/components/admin/FranchisePaymentsPanel";
 import { FranchiseApiError, commissionLabel, franchiseApi, rupees, shortDate, type StaffSummary } from "@/lib/franchise/api";
 
 interface Detail {
@@ -20,6 +21,7 @@ interface Detail {
     commission_config?: { card_price: string | number; franchise_fee?: string | number | null } | null;
   };
   performance: { total_cards: number; active_cards: number; total_revenue: number };
+  billing?: FranchiseBilling;
   staff: StaffSummary[];
 }
 
@@ -133,7 +135,13 @@ export default function AdminFranchisePage() {
         <StatCard label="Cards made" icon={CreditCard} value={data.performance.total_cards} hint={`${data.performance.active_cards} live`} />
         <StatCard label="Credits used" icon={Gauge} value={`${f.agent_quota?.cards_used ?? 0} / ${f.agent_quota?.card_limit ?? 0}`} />
         <StatCard label="Staff" icon={Users} value={data.staff.length} />
-        <StatCard label="Billed to franchise" icon={IndianRupee} value={rupees(data.performance.total_revenue)} hint={franchisePaysLabel(f.commission_config)} />
+        <StatCard
+          label="Franchise owes you"
+          icon={IndianRupee}
+          value={rupees(Math.max(0, data.billing?.due ?? 0))}
+          hint={`${franchisePaysLabel(f.commission_config)} · ${dueLabel(data.billing).text}`}
+          tone={(data.billing?.due ?? 0) > 0.009 ? "warning" : "neutral"}
+        />
       </div>
 
       <Panel title="Staff" description="Added and managed by the franchise owner.">
@@ -145,6 +153,7 @@ export default function AdminFranchisePage() {
               <tr key={s.id}>
                 <td className="px-5 py-3">
                   <span className="font-medium">{s.name}</span>
+                  {s.removed && <StatusPill tone="neutral" className="ml-2">Removed</StatusPill>}
                   <p className="text-xs text-muted-foreground">{s.email}</p>
                 </td>
                 <td className="px-5 py-3 text-muted-foreground">{commissionLabel(s.commission_type, s.commission_value)}</td>
@@ -155,13 +164,15 @@ export default function AdminFranchisePage() {
                   <StatusPill tone={s.status === "active" ? "success" : "danger"}>{s.status === "active" ? "Active" : "Suspended"}</StatusPill>
                 </td>
                 <td className="px-5 py-3 text-right">
-                  <OpenPanelButton userId={s.id} label="Impersonate" small disabled={!active || s.status !== "active"} />
+                  {!s.removed && <OpenPanelButton userId={s.id} label="Impersonate" small disabled={!active || s.status !== "active"} />}
                 </td>
               </tr>
             ))}
           </DataTable>
         )}
       </Panel>
+
+      <FranchisePaymentsPanel franchiseId={f.id} onChange={load} />
 
       <Panel title="Franchise settings">
         <form

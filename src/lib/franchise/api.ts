@@ -84,6 +84,8 @@ export interface StaffSummary {
   earned: number;
   paid: number;
   balance: number;
+  /** Login removed; still listed because cash or commission is not settled. */
+  removed?: boolean;
   /** Renewal money this person collected (no commission: all of it goes to the owner). */
   renewals?: number;
   /** Collected + renewals − commission. */

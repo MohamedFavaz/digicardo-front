@@ -7,6 +7,7 @@ import { Pager } from "@/components/console/Pager";
 import { OpenPanelButton } from "@/components/admin/OpenPanelButton";
 import { createFranchiseSchema } from "@/lib/zod/franchise";
 import { FranchisePricing, franchisePaysLabel, type FranchisePayMode } from "@/components/admin/FranchisePricing";
+import { dueLabel, type FranchiseBilling } from "@/components/admin/FranchisePaymentsPanel";
 import { FranchiseApiError, franchiseApi, shortDate } from "@/lib/franchise/api";
 
 interface FranchiseRow {
@@ -20,6 +21,7 @@ interface FranchiseRow {
   cards_count: number;
   agent_quota?: { card_limit: number; cards_used: number } | null;
   commission_config?: { card_price: string | number; franchise_fee?: string | number | null } | null;
+  billing?: FranchiseBilling | null;
 }
 
 const input = "h-10 w-full rounded-xl border border-border bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#343C22]/20";
@@ -116,7 +118,7 @@ export default function AdminFranchisesPage() {
         ) : rows.length === 0 ? (
           <EmptyState icon={Building2} title={query ? "No franchises found" : "No franchises yet"} text="Create a franchise to give a partner their own panel with staff logins." />
         ) : (
-          <DataTable head={["Franchise", "Staff", "Cards", "Card credits", "Pays", "Since", "Status", ""]}>
+          <DataTable head={["Franchise", "Staff", "Cards", "Card credits", "Pays", "Payment", "Since", "Status", ""]}>
             {rows.map((f) => (
               <tr key={f.id}>
                 <td className="px-5 py-3">
@@ -129,6 +131,12 @@ export default function AdminFranchisesPage() {
                 <td className="px-5 py-3">{f.cards_count}</td>
                 <td className="whitespace-nowrap px-5 py-3">{f.agent_quota ? `${f.agent_quota.cards_used} / ${f.agent_quota.card_limit}` : "—"}</td>
                 <td className="whitespace-nowrap px-5 py-3">{franchisePaysLabel(f.commission_config)}</td>
+                <td className="whitespace-nowrap px-5 py-3">
+                  {(() => {
+                    const d = dueLabel(f.billing);
+                    return d.tone === "neutral" ? <span className="text-muted-foreground">{d.text}</span> : <StatusPill tone={d.tone}>{d.text}</StatusPill>;
+                  })()}
+                </td>
                 <td className="whitespace-nowrap px-5 py-3 text-muted-foreground">{shortDate(f.created_at)}</td>
                 <td className="px-5 py-3">
                   <StatusPill tone={f.status === "active" ? "success" : "danger"}>{f.status === "active" ? "Active" : "Suspended"}</StatusPill>

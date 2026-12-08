@@ -843,7 +843,32 @@ function PhoneLayout({ card, props }: { card: CardModel; props: TemplateProps })
   );
 }
 
+/**
+ * Top offset for a sticky side column. A column that fits the window sticks at the top; a taller
+ * one sticks once its bottom edge is in view, so every part of it can still be reached.
+ */
+function useStickyTop<T extends HTMLElement>(gap = 24) {
+  const ref = React.useRef<T>(null);
+  const [top, setTop] = React.useState(gap);
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const update = () => setTop(Math.min(gap, window.innerHeight - el.offsetHeight - gap));
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    window.addEventListener("resize", update);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, [gap]);
+  return [ref, top] as const;
+}
+
 function DesktopLayout({ card, props }: { card: CardModel; props: TemplateProps }) {
+  const [profileRef, profileTop] = useStickyTop<HTMLElement>();
+  const [sideRef, sideTop] = useStickyTop<HTMLElement>();
   const actions = mainActions(card);
   const { identity } = card.content;
   const services = actions.find((a) => a.key === "services");
@@ -852,7 +877,7 @@ function DesktopLayout({ card, props }: { card: CardModel; props: TemplateProps 
       <div className="rounded-[28px] border border-[var(--c-border)] bg-[color-mix(in_srgb,var(--c-bg)_70%,var(--c-surface))] p-5 [box-shadow:var(--sc-shadow)]">
         <div className="grid grid-cols-[minmax(300px,340px)_minmax(0,1fr)_minmax(320px,380px)] items-start gap-5">
           {/* Profile */}
-          <aside className={`${panel} sticky top-6 overflow-hidden`}>
+          <aside ref={profileRef} style={{ top: profileTop }} className={`${panel} sticky overflow-hidden`}>
             <Banner card={card} className="h-[180px]" />
             <div className="relative -mt-[58px] flex justify-center" data-edit="identity">
               <Logo card={card} size={112} />
@@ -882,7 +907,7 @@ function DesktopLayout({ card, props }: { card: CardModel; props: TemplateProps 
           </main>
 
           {/* Review, hours, quick actions, sharing */}
-          <aside className="flex flex-col gap-5">
+          <aside ref={sideRef} style={{ top: sideTop }} className="sticky flex flex-col gap-5">
             <ReviewCard card={card} />
             <HoursCard card={card} />
             {actions.length > 0 && (

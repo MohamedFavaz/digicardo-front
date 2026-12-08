@@ -164,7 +164,10 @@ export default function FranchiseCashPage() {
           <DataTable head={["Staff", "Collected", "Renewals", "Commission", "To hand over", "Handed over", "Waiting", "Still with staff"]}>
             {staff.map((s) => (
               <tr key={s.id}>
-                <td className="px-5 py-3 font-medium text-foreground">{s.name}</td>
+                <td className="px-5 py-3 font-medium text-foreground">
+                  {s.name}
+                  {s.removed && <span className="ml-2 text-xs font-normal text-muted-foreground">Removed</span>}
+                </td>
                 <td className="whitespace-nowrap px-5 py-3">{rupees(s.sales)}</td>
                 <td className="whitespace-nowrap px-5 py-3">{s.renewals ? rupees(s.renewals) : "—"}</td>
                 <td className="whitespace-nowrap px-5 py-3">{rupees(s.earned)}</td>
@@ -197,6 +200,7 @@ export default function FranchiseCashPage() {
                 {staff.map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.name}
+                    {s.removed ? " · removed" : ""}
                     {(s.cash_due ?? 0) > 0 ? ` (holds ${rupees(s.cash_due)})` : ""}
                   </option>
                 ))}

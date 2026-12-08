@@ -217,7 +217,11 @@ export default function FranchiseStaffPage() {
                 <td className="px-5 py-3">
                   <div className="flex items-center gap-2">
                     <span className="font-medium text-foreground">{s.name}</span>
-                    <StatusPill tone={s.status === "active" ? "success" : "danger"}>{s.status === "active" ? "Active" : "Suspended"}</StatusPill>
+                    {s.removed ? (
+                      <StatusPill tone="neutral">Removed</StatusPill>
+                    ) : (
+                      <StatusPill tone={s.status === "active" ? "success" : "danger"}>{s.status === "active" ? "Active" : "Suspended"}</StatusPill>
+                    )}
                   </div>
                   <p className="text-xs text-muted-foreground">{s.email}{s.mobile ? ` · ${s.mobile}` : ""}</p>
                   <p className="text-xs text-muted-foreground">Last card: {shortDate(s.last_card_at)}</p>
@@ -242,7 +246,7 @@ export default function FranchiseStaffPage() {
                 </td>
                 <td className="px-5 py-3">
                   <div className="flex justify-end gap-1 whitespace-nowrap">
-                    {s.status === "active" && (
+                    {s.status === "active" && !s.removed && (
                       <button
                         type="button"
                         title={`See ${s.name}'s panel`}
@@ -261,15 +265,23 @@ export default function FranchiseStaffPage() {
                     <button type="button" onClick={() => open({ kind: "pay", staff: s })} className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium hover:bg-muted">
                       <HandCoins className="h-3.5 w-3.5" /> Pay
                     </button>
-                    <button type="button" onClick={() => open({ kind: "edit", staff: s })} className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium hover:bg-muted">
-                      <PencilLine className="h-3.5 w-3.5" /> Edit
-                    </button>
-                    <button type="button" onClick={() => toggle(s)} className="inline-flex h-8 items-center rounded-full px-3 text-xs font-medium hover:bg-muted">
-                      {s.status === "active" ? "Suspend" : "Turn on"}
-                    </button>
-                    <button type="button" onClick={() => remove(s)} aria-label={`Remove ${s.name}`} className="inline-flex h-8 w-8 items-center justify-center rounded-full text-destructive hover:bg-[#FDECEC]">
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
+                    {s.removed ? (
+                      <Link href="/franchise/cash" className="inline-flex h-8 items-center rounded-full px-3 text-xs font-medium hover:bg-muted">
+                        Record cash
+                      </Link>
+                    ) : (
+                      <>
+                        <button type="button" onClick={() => open({ kind: "edit", staff: s })} className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium hover:bg-muted">
+                          <PencilLine className="h-3.5 w-3.5" /> Edit
+                        </button>
+                        <button type="button" onClick={() => toggle(s)} className="inline-flex h-8 items-center rounded-full px-3 text-xs font-medium hover:bg-muted">
+                          {s.status === "active" ? "Suspend" : "Turn on"}
+                        </button>
+                        <button type="button" onClick={() => remove(s)} aria-label={`Remove ${s.name}`} className="inline-flex h-8 w-8 items-center justify-center rounded-full text-destructive hover:bg-[#FDECEC]">
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </>
+                    )}
                   </div>
                 </td>
               </tr>
