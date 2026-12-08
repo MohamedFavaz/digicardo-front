@@ -39,7 +39,7 @@ interface AuditLog {
 interface Overview {
   metrics?: {
     users: { total: number; active: number; suspended: number };
-    profiles: { total: number };
+    profiles: { total: number; live?: number };
     reports: { total_pending: number };
   };
 }
@@ -101,7 +101,7 @@ export default function AdminDashboardPage() {
   }, []);
 
   const users = overview?.metrics?.users;
-  const totalProfiles = overview?.metrics?.profiles?.total ?? 0;
+  const totalProfiles = overview?.metrics?.profiles?.live ?? overview?.metrics?.profiles?.total ?? 0;
 
   const todos = [
     pending > 0 && {

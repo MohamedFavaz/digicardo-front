@@ -15,6 +15,13 @@ const ADMIN_ASIDE = {
   points: ["Access requests", "Accounts & plans", "Agents & payouts"],
 };
 
+/** Where to go after signing in: the admin page that sent you here, else the dashboard. */
+function afterSignIn(): string {
+  if (typeof window === "undefined") return "/admin/dashboard";
+  const next = new URLSearchParams(window.location.search).get("next") || "";
+  return next.startsWith("/admin/") && !next.startsWith("//") ? next : "/admin/dashboard";
+}
+
 export default function AdminLoginPage() {
   const router = useRouter();
   const { login, logout, isAuthenticated, user } = useAuth();
@@ -27,7 +34,7 @@ export default function AdminLoginPage() {
 
   // Already signed in as an admin: go straight to the console.
   React.useEffect(() => {
-    if (isAuthenticated && user?.role === "admin") router.replace("/admin/dashboard");
+    if (isAuthenticated && user?.role === "admin") router.replace(afterSignIn());
   }, [isAuthenticated, user, router]);
 
   const handleSubmit = async () => {
@@ -47,7 +54,7 @@ export default function AdminLoginPage() {
     try {
       const signedIn = await login(parsed.data);
       if (signedIn?.role === "admin") {
-        window.location.href = "/admin/dashboard";
+        window.location.href = afterSignIn();
         return;
       }
       // Not an admin: don't leave them signed in on the admin page.

@@ -38,7 +38,11 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   useEffect(() => {
     fetch("/api/bff/v1/auth/me", { credentials: "include" })
       .then(async (r) => {
-        if (r.status === 401 || r.status === 403) {
+        if (r.status === 401) {
+          window.location.replace(`/admin-login?next=${encodeURIComponent(window.location.pathname + window.location.search)}`);
+          return;
+        }
+        if (r.status === 403) {
           setDenied(true);
           return;
         }
