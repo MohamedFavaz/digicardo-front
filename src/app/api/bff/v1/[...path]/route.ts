@@ -4,6 +4,7 @@ import {
   splitSetCookies,
   rewriteUpstreamCookie,
 } from "@/lib/api/bff-utils";
+import { redirectToPath } from "@/lib/utils/redirect";
 
 const LARAVEL_INTERNAL_URL =
   process.env.LARAVEL_INTERNAL_API_URL ||
@@ -191,7 +192,7 @@ async function handleProxy(
       } catch {
         // keep the fallback
       }
-      const response = NextResponse.redirect(new URL(target, request.nextUrl.origin), 303);
+      const response = redirectToPath(target, 303);
       rawSetCookies.forEach((cookie) => {
         response.headers.append("set-cookie", rewriteUpstreamCookie(cookie));
       });

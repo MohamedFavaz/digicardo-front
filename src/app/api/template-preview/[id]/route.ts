@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { redirectToPath } from "@/lib/utils/redirect";
 
 /**
  * Template Preview API Route
@@ -11,11 +12,11 @@ export async function GET(
   const { id } = await params;
 
   if (id === "vcard") {
-    return NextResponse.redirect(new URL("/vcard-preview.png", _request.url));
+    return redirectToPath("/vcard-preview.png");
   }
 
   if (id === "botanical") {
-    return NextResponse.redirect(new URL("/botanical-preview.png", _request.url));
+    return redirectToPath("/botanical-preview.png");
   }
 
   return new NextResponse("Preview not found", { status: 404 });
