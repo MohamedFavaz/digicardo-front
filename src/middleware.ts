@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isSystemDomain, normalizeHost } from "@/lib/domains/utils";
-import { redirectToPath } from "@/lib/utils/redirect";
 
 const LARAVEL_INTERNAL_URL =
   process.env.NEXT_PUBLIC_API_URL ||
@@ -26,7 +25,7 @@ export async function middleware(request: NextRequest) {
     return NextResponse.rewrite(new URL("/_not-found", request.url), { status: 404 });
   }
   if (pathname === "/admin/login") {
-    return redirectToPath("/admin-login", 308);
+    return NextResponse.redirect(new URL("/admin-login", request.url), 308);
   }
   if (ADMIN_LOGIN_PATHS.some((p) => pathname === `/${p}`) && (!host || isSystemDomain(host))) {
     const response = NextResponse.rewrite(new URL(ADMIN_SIGN_IN_ROUTE, request.url));
@@ -70,7 +69,7 @@ export async function middleware(request: NextRequest) {
         }
         // The landing page's own address on the main domain is "/" here.
         if (pathname === `/partner/${slug}` || pathname === `/partner/${slug}/`) {
-          return redirectToPath("/", 308);
+          return NextResponse.redirect(new URL("/", request.url), 308);
         }
         // Single segment = a card. The page checks it belongs to this agent (x-agent-domain).
         if (/^\/[^/]+\/?$/.test(pathname) && pathname !== "/partner-preview") {
