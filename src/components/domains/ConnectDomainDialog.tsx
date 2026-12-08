@@ -57,7 +57,7 @@ export function ConnectDomainDialog({
                 Connect Custom Domain
               </h3>
               <p className="text-xs text-muted-foreground font-medium">
-                Route your custom web address directly to your Digicardo.
+                Route your custom web address directly to your Tapwo.
               </p>
             </div>
           </div>

@@ -17,7 +17,7 @@ import type { AnalyticsOverview, AnalyticsTimeseriesPoint } from "@/types/analyt
 import { DashboardSkeleton } from "@/components/dashboard/DashboardSkeleton";
 import { OnboardingWizard } from "@/components/dashboard/OnboardingWizard";
 import { MiniBars, MiniLine, MiniRing, NestlyBars, NestlyGauge, PeakPill } from "@/components/dashboard/NestlyCharts";
-import { TapGlyph } from "@/components/ui/DigicardoLogo";
+import { TapGlyph } from "@/components/ui/TapwoLogo";
 import { cn, resolveMediaUrl } from "@/lib/utils";
 import {
   AlertTriangle,

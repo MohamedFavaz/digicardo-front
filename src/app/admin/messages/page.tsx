@@ -21,7 +21,7 @@ const STARTERS: Starter[] = [
   {
     label: "Maintenance",
     title: "Short maintenance break",
-    body: "Digicardo will be briefly unavailable for maintenance. Your cards stay online; editing may pause for a few minutes.",
+    body: "Tapwo will be briefly unavailable for maintenance. Your cards stay online; editing may pause for a few minutes.",
   },
 ];
 
@@ -53,7 +53,7 @@ export default function AdminMessagesPage() {
         searchRecipients={async (q) => (await adminMessagesApi.recipients(q)).items}
         onSend={async (payload) => (await adminMessagesApi.send(payload)).message}
         onSent={() => setRefreshKey((k) => k + 1)}
-        senderLabel="Digicardo team"
+        senderLabel="Tapwo team"
         starters={STARTERS}
         allowEmail
       />

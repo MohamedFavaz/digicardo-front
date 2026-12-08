@@ -101,7 +101,7 @@ export default function LoginPage() {
   };
 
   return (
-    <AuthLayout title="Welcome back" subtitle="Sign in to your Digicardo account">
+    <AuthLayout title="Welcome back" subtitle="Sign in to your Tapwo account">
       <SignInForm
         idPrefix="login"
         identifierLabel="Email or username"

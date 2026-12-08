@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronsUpDown, Loader2, LogOut, PanelLeftClose, PanelLeftOpen, type LucideIcon } from "lucide-react";
-import { DigicardoLogo, LogoMark } from "@/components/ui/DigicardoLogo";
+import { TapwoLogo, LogoMark } from "@/components/ui/TapwoLogo";
 import { cn } from "@/lib/utils";
 
 /**
@@ -189,8 +189,8 @@ export function AppSidebar({ homeHref, role, context, primaryAction, nav, footer
           </button>
         ) : (
           <>
-            <Link href={homeHref} prefetch={false} className="flex min-w-0 items-center gap-2" aria-label="Digicardo home">
-              <DigicardoLogo size="sm" />
+            <Link href={homeHref} prefetch={false} className="flex min-w-0 items-center gap-2" aria-label="Tapwo home">
+              <TapwoLogo size="sm" />
               {role && <span className="rounded-md bg-[#F4F4F5] px-1.5 py-0.5 text-xs font-medium text-[#52525B]">{role}</span>}
             </Link>
             <button

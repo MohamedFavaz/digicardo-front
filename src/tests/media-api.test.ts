@@ -20,7 +20,7 @@ describe("Frontend mediaApi", () => {
     const mockMedia = {
       id: "01JMEDIA000000000000000001",
       type: "avatar",
-      url: "https://storage.Digicardo.app/profiles/1/avatar/01JMEDIA000000000000000001.png",
+      url: "https://storage.tapwo.in/profiles/1/avatar/01JMEDIA000000000000000001.png",
       size: 1024,
       created_at: new Date().toISOString(),
     };
@@ -38,7 +38,7 @@ describe("Frontend mediaApi", () => {
     const mockMedia = {
       id: "01JMEDIA000000000000000002",
       type: "cover",
-      url: "https://storage.Digicardo.app/profiles/1/cover/01JMEDIA000000000000000002.jpg",
+      url: "https://storage.tapwo.in/profiles/1/cover/01JMEDIA000000000000000002.jpg",
       size: 2048,
       created_at: new Date().toISOString(),
     };
@@ -56,7 +56,7 @@ describe("Frontend mediaApi", () => {
     const mockMedia = {
       id: "01JMEDIA000000000000000003",
       type: "block_image",
-      url: "https://storage.Digicardo.app/blocks/1/images/01JMEDIA000000000000000003.webp",
+      url: "https://storage.tapwo.in/blocks/1/images/01JMEDIA000000000000000003.webp",
       alt_text: "Artwork 1",
       size: 4096,
       created_at: new Date().toISOString(),

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { LogoMark } from "@/components/ui/DigicardoLogo";
+import { LogoMark } from "@/components/ui/TapwoLogo";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -217,7 +217,7 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
           <div className="text-center space-y-2">
             <LogoMark size={56} className="mx-auto" />
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-              Welcome to Digicardo 👋
+              Welcome to Tapwo 👋
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground font-medium max-w-md mx-auto">
               Let&apos;s set up your digital business card and profile in under 2 minutes. First, claim
@@ -234,11 +234,11 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
           <form onSubmit={handleStep1Submit} className="space-y-4">
             <div className="space-y-1.5">
               <label className="block text-xs font-semibold text-foreground">
-                Your Digicardo Username
+                Your Tapwo Username
               </label>
               <div className="relative">
                 <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-mono text-muted-foreground select-none">
-                  digicardo.app/
+                  tapwo.in/
                 </span>
                 <Input
                   type="text"
@@ -491,12 +491,12 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
 
           <div className="space-y-2">
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-              Your Digicardo is Live! 🎉
+              Your Tapwo is Live! 🎉
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground font-medium max-w-md mx-auto">
               Your digital profile is online at{" "}
               <span className="font-mono font-bold text-foreground">
-                digicardo.app/{createdProfile.username}
+                tapwo.in/{createdProfile.username}
               </span>
             </p>
           </div>

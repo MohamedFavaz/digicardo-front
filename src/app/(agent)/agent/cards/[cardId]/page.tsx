@@ -162,10 +162,10 @@ export default function AgentCardDetailPage() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-xs font-semibold text-muted-foreground capitalize">Profile URL</p>
-                  <p className="text-xs font-semibold text-emerald-700 mt-0.5">digicardo.app{profileUrl}</p>
+                  <p className="text-xs font-semibold text-emerald-700 mt-0.5">tapwo.in{profileUrl}</p>
                 </div>
                 <div className="flex items-center gap-1">
-                  <button onClick={() => copyText(`https://digicardo.app${profileUrl}`, "url")} className="p-1.5 rounded-lg hover:bg-zinc-100 transition-colors">
+                  <button onClick={() => copyText(`https://tapwo.in${profileUrl}`, "url")} className="p-1.5 rounded-lg hover:bg-zinc-100 transition-colors">
                     {copied === "url" ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5 text-muted-foreground" />}
                   </button>
                   <a href={profileUrl} target="_blank" rel="noopener noreferrer" className="p-1.5 rounded-lg hover:bg-emerald-50 transition-colors">
@@ -226,7 +226,7 @@ export default function AgentCardDetailPage() {
           <div className="space-y-3">
             <div className="flex items-center gap-2 px-3.5 py-2.5 bg-blue-50 border border-blue-200 rounded-xl text-xs text-blue-700 font-medium">
               <Globe className="w-3.5 h-3.5 flex-shrink-0" />
-              Customer can log in at <strong>digicardo.app/login</strong> with their email and password to customize their card (add photo, social links, blocks, theme).
+              Customer can log in at <strong>tapwo.in/login</strong> with their email and password to customize their card (add photo, social links, blocks, theme).
             </div>
             <div className="flex items-center justify-between px-3.5 py-2.5 bg-muted/50 rounded-xl border border-border">
               <div>

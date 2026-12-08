@@ -353,7 +353,7 @@ export interface PublicProfile {
   primary_custom_domain?: string | null;
   /** Domain of the agent who made this card (card lives at https://{agent_domain}/{username}). */
   agent_domain?: string | null;
-  /** The agent's brand, shown instead of "Made with Digicardo". */
+  /** The agent's brand, shown instead of "Made with Tapwo". */
   agent_brand?: { name: string; url: string } | null;
   show_branding?: boolean;
   created_at?: string;

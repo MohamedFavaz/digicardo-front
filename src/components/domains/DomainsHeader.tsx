@@ -20,7 +20,7 @@ export function DomainsHeader({ domainCount, domainLimit, onOpenConnectModal }: 
     <div className="flex flex-wrap items-center justify-between gap-3">
       <p className="text-sm text-muted-foreground">
         {domainLimit === -1 ? `${domainCount} connected` : `${domainCount} of ${domainLimit} connected`} · Use an address like
-        <strong className="font-semibold text-foreground"> yourname.com</strong> instead of the Digicardo link.
+        <strong className="font-semibold text-foreground"> yourname.com</strong> instead of the Tapwo link.
       </p>
       <button
         type="button"

@@ -7,7 +7,7 @@ import { Check, ChevronsUpDown, Copy, ExternalLink, LogOut, Settings, ShieldChec
 import { useAuth } from "@/lib/hooks/use-auth";
 import { useShellProfile } from "@/lib/hooks/use-shell-profile";
 import { useUnreadCount } from "@/lib/hooks/use-unread-count";
-import { TapGlyph } from "@/components/ui/DigicardoLogo";
+import { TapwoLogo } from "@/components/ui/TapwoLogo";
 import { cn, resolveMediaUrl } from "@/lib/utils";
 import { DASHBOARD_NAV_GROUPS, DASHBOARD_SETTINGS_NAV, isNavItemActive, type DashboardNavItem } from "./nav-config";
 
@@ -111,13 +111,8 @@ export function NestlySidebar() {
 
   return (
     <aside className="sticky top-0 hidden h-screen w-[264px] shrink-0 flex-col px-4 py-6 md:flex">
-      <Link href="/dashboard" prefetch={false} className="flex items-center gap-2 px-3" aria-label="Digicardo home">
-        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#343C22]">
-          <TapGlyph className="h-5 w-5" color="#FFFFFF" />
-        </span>
-        <span className="text-[22px] font-medium tracking-tight text-[#121212]">
-          Digicardo<sup className="ml-0.5 text-[10px] text-[#5E6054]">™</sup>
-        </span>
+      <Link href="/dashboard" prefetch={false} className="flex items-center gap-2 px-3" aria-label="Tapwo home">
+        <TapwoLogo size="md" />
       </Link>
 
       <div className="mt-6">

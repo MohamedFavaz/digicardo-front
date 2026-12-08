@@ -23,7 +23,7 @@ import {
   X,
 } from "lucide-react";
 import { useAuth } from "@/lib/hooks/use-auth";
-import { DigicardoLogo } from "@/components/ui/DigicardoLogo";
+import { TapwoLogo } from "@/components/ui/TapwoLogo";
 import { cn } from "@/lib/utils";
 import { EASE, Eyebrow, Handle, Marquee, PillLink, V, WordReveal, heading, useMedia, useSectionProgress } from "./primitives";
 
@@ -70,8 +70,8 @@ export function Nav() {
           scrolled || open ? "bg-white/95 shadow-[0_8px_30px_-14px_rgba(18,16,24,0.25)]" : "bg-transparent",
         )}
       >
-        <Link href="/" aria-label="Digicardo home" onClick={() => setOpen(false)}>
-          <DigicardoLogo size="md" className="sm:[&_[role=img]]:text-[28px]" />
+        <Link href="/" aria-label="Tapwo home" onClick={() => setOpen(false)}>
+          <TapwoLogo size="md" className="sm:[&_[role=img]]:text-[28px]" />
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
           {LINKS.map((l) => (
@@ -363,7 +363,7 @@ export function CarouselSection() {
   const s = SLIDES[index];
 
   return (
-    <section className="relative px-4 py-16 sm:px-6 sm:py-24" aria-roledescription="carousel" aria-label="Who uses Digicardo">
+    <section className="relative px-4 py-16 sm:px-6 sm:py-24" aria-roledescription="carousel" aria-label="Who uses Tapwo">
       <div className="mx-auto max-w-[1280px]">
         <div className="relative flex flex-wrap items-end justify-between gap-6">
           <div>

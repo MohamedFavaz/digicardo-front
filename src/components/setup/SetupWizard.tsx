@@ -11,7 +11,7 @@ import { TEMPLATE_MANIFESTS, getManifest } from "@/templates/manifests";
 import { ProfileRenderer } from "@/components/profile/ProfileRenderer";
 import { CardQr, downloadQrPng } from "@/templates/shared/CardQr";
 import { cardPublicUrl } from "@/lib/content/resolve";
-import { DigicardoLogo } from "@/components/ui/DigicardoLogo";
+import { TapwoLogo } from "@/components/ui/TapwoLogo";
 import { ImageField, PhoneField, TextField } from "@/components/card-editor/fields";
 import type { ThemeTokens } from "@/types/profile";
 import { cn } from "@/lib/utils";
@@ -152,7 +152,7 @@ export function SetupWizard() {
     <div className="min-h-screen bg-background">
       <header className="border-b border-border bg-card">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <DigicardoLogo />
+          <TapwoLogo />
           <Stepper step={step} />
           <Link href="/dashboard" className="text-sm font-semibold text-[#52525B] hover:text-foreground">
             Skip for now

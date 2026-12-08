@@ -59,7 +59,7 @@ export function CancelSubscriptionDialog({
 
         {/* Explanation */}
         <p className="text-xs text-muted-foreground font-medium leading-relaxed">
-          Are you sure you want to cancel your Digicardo subscription? You will retain full access to all Pro/Business features until <strong className="text-foreground">{formattedDate}</strong>. After this date, your plan will downgrade to Free and extra feature limits will be adjusted.
+          Are you sure you want to cancel your Tapwo subscription? You will retain full access to all Pro/Business features until <strong className="text-foreground">{formattedDate}</strong>. After this date, your plan will downgrade to Free and extra feature limits will be adjusted.
         </p>
 
         {/* Actions */}

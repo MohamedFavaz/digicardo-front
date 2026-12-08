@@ -3,7 +3,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { CardTapLoader } from "./CardTapLoader";
-import { DigicardoLogo } from "./DigicardoLogo";
+import { TapwoLogo } from "./TapwoLogo";
 
 /**
  * Branded loading screen: an NFC visiting card taps a phone and the phone fills in with a contact
@@ -47,7 +47,7 @@ export function BrandLoader({
       />
       <div className="relative flex flex-col items-center">
         <CardTapLoader width={240} />
-        <DigicardoLogo size="md" className="mt-6" />
+        <TapwoLogo size="md" className="mt-6" />
         <div className="relative mt-5 h-1 w-40 overflow-hidden rounded-full bg-[#EDE9FE]">
           <div className="absolute inset-y-0 left-0 w-2/5 rounded-full bg-[linear-gradient(90deg,#5B3FE4,#8B5CF6,#06B6D4)] motion-safe:animate-loader-bar motion-reduce:w-full" />
         </div>

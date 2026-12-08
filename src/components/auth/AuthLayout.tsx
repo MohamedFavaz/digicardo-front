@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, ShieldCheck } from "lucide-react";
-import { DigicardoLogo } from "@/components/ui/DigicardoLogo";
+import { TapwoLogo } from "@/components/ui/TapwoLogo";
 import { ExampleCardPhone } from "@/components/marketing/ExampleCardPhone";
 
 export interface AuthLayoutProps {
@@ -41,8 +41,8 @@ export function AuthLayout({ children, title, subtitle, showBackToHome = true, b
       {/* Form */}
       <div className="flex min-h-screen min-w-0 flex-1 flex-col">
         <header className="flex items-center justify-between px-6 pt-6 sm:px-10 sm:pt-8">
-          <Link href="/" aria-label="Digicardo home">
-            <DigicardoLogo size="md" />
+          <Link href="/" aria-label="Tapwo home">
+            <TapwoLogo size="md" />
           </Link>
           {topLink ? (
             <Link href={topLink.href} className="rounded-full border border-border px-4 py-2 text-sm font-medium text-[#3F3F46] transition-colors hover:bg-[#F6F5FB]">
@@ -73,7 +73,7 @@ export function AuthLayout({ children, title, subtitle, showBackToHome = true, b
         </main>
 
         <footer className="px-6 pb-6 text-center text-xs text-muted-foreground sm:px-10">
-          By continuing you agree to Digicardo&apos;s Terms and Privacy Policy.
+          By continuing you agree to Tapwo&apos;s Terms and Privacy Policy.
         </footer>
       </div>
 

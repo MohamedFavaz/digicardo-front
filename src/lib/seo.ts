@@ -1,13 +1,13 @@
 /**
  * Site-wide SEO constants. The public URL comes from NEXT_PUBLIC_APP_URL (set it to the real
- * domain on Vercel, e.g. https://digicardo.in) so canonical links, the sitemap and social
+ * domain on Vercel, e.g. https://tapwo.in) so canonical links, the sitemap and social
  * previews all point at one address.
  */
-export const SITE_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://digicardo.in").replace(/\/+$/, "").toLowerCase();
+export const SITE_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://tapwo.in").replace(/\/+$/, "").toLowerCase();
 
-export const SITE_NAME = "Digicardo";
+export const SITE_NAME = "Tapwo";
 
-export const SEO_TITLE = "Digicardo – Digital Business Card & NFC Visiting Card in India";
+export const SEO_TITLE = "Tapwo – Digital Business Card & NFC Visiting Card in India";
 
 export const SEO_DESCRIPTION =
   "Create your digital business card with WhatsApp, call, UPI, location and QR code. Share it by link or an NFC tap — no app needed. Plans from ₹1,000 a year.";
@@ -26,7 +26,7 @@ export const SEO_KEYWORDS = [
   "contactless business card",
   "digital card for doctors",
   "digital card for small business",
-  "Digicardo",
+  "Tapwo",
 ];
 
 export const CONTACT_PHONES = [
@@ -41,13 +41,13 @@ export const HOME_FAQS = [
     a: "A digital visiting card is an online version of your business card. It has its own link and QR code, and opens in any phone's browser so people can save your contact, call or WhatsApp you, see your services and pay you — no printing and no app.",
   },
   {
-    q: "How does Digicardo work?",
+    q: "How does Tapwo work?",
     a: "You get a digital business card with its own link and QR code. When someone opens it — from the link, the QR code or an NFC card — they can save your contact, call or WhatsApp you, see your services and pay you.",
   },
   { q: "Do my customers need an app?", a: "No. Your card opens in the web browser on any phone, tablet or computer." },
   {
     q: "How much does a digital business card cost?",
-    a: "Digicardo has two plans with the same features: 1 Year for ₹1,000, or Lifelong for a one-time ₹4,000 with all future updates included.",
+    a: "Tapwo has two plans with the same features: 1 Year for ₹1,000, or Lifelong for a one-time ₹4,000 with all future updates included.",
   },
   {
     q: "Can I change my details after I've shared my card?",

@@ -383,10 +383,10 @@ export function DesignTab() {
       <Block title="Branding">
         <div className="flex items-center justify-between gap-4">
           <div>
-            <div className="text-sm font-semibold text-foreground">Show “Made with Digicardo”</div>
+            <div className="text-sm font-semibold text-foreground">Show “Made with Tapwo”</div>
             <div className="text-[13px] text-muted-foreground">A small link at the bottom of your card.</div>
           </div>
-          <Switch checked={!theme.hide_branding} onChange={(v) => setTheme({ hide_branding: !v })} label="Show Made with Digicardo" />
+          <Switch checked={!theme.hide_branding} onChange={(v) => setTheme({ hide_branding: !v })} label="Show Made with Tapwo" />
         </div>
       </Block>
     </div>

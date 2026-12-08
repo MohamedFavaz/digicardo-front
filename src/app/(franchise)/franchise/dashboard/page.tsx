@@ -99,7 +99,7 @@ export default function FranchiseDashboardPage() {
               { label: "Collected for cards", value: data?.earnings?.collected, hint: `${rupees(data?.earnings?.this_month_collected)} this month (with renewals)`, sign: "" },
               { label: "Renewals", value: data?.earnings?.renewals ?? 0, hint: "All yours: no commission", sign: "+" },
               { label: "Staff commission", value: data?.earnings?.staff_commission, hint: "Paid or owed to staff", sign: "−" },
-              { label: "Paid to Digicardo", value: data?.earnings?.digicardo_cost, hint: "Card price per card", sign: "−" },
+              { label: "Paid to Tapwo", value: data?.earnings?.digicardo_cost, hint: "Card price per card", sign: "−" },
               { label: "Your net earnings", value: data?.earnings?.net, hint: "What the franchise keeps", sign: "=" },
             ].map((x, i) => (
               <div key={x.label} className={`bg-[#FBFBF8] px-5 py-4 ${i === 4 ? "col-span-2 bg-[#F1F5E8] lg:col-span-1" : ""}`}>

@@ -12,7 +12,7 @@ export function NFCTestCard({ username }: NFCTestCardProps) {
   const [simulating, setSimulating] = React.useState(false);
   const publicUrl = typeof window !== "undefined"
     ? `${window.location.origin}/${username}`
-    : `https://Digicardo.app/${username}`;
+    : `https://tapwo.in/${username}`;
 
   const handleSimulateTap = () => {
     setSimulating(true);

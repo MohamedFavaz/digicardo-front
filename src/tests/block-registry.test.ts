@@ -68,7 +68,7 @@ describe("Block Registry & Zod Schemas", () => {
     const validCta = CtaBlockConfigSchema.safeParse({
       title: "Join",
       button_label: "Click Here",
-      url: "https://Digicardo.app",
+      url: "https://tapwo.in",
     });
     expect(validCta.success).toBe(true);
   });

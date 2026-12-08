@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowLeft, Nfc, QrCode, Search, Sparkles } from "lucide-react";
-import { DigicardoLogo } from "@/components/ui/DigicardoLogo";
+import { TapwoLogo } from "@/components/ui/TapwoLogo";
 import { C, ClaimForm, display } from "@/components/landing/home/Top";
 import { cn } from "@/lib/utils";
 
@@ -61,7 +61,7 @@ function BlankCard() {
 }
 
 /**
- * On an agent's own domain: no Digicardo branding and no sign-up offer — the visitor came for
+ * On an agent's own domain: no Tapwo branding and no sign-up offer — the visitor came for
  * one of the agent's customers, so just say the card isn't here.
  */
 function WhiteLabelNotFound({ handle }: { handle: string }) {
@@ -105,8 +105,8 @@ export function CardNotFound({ whiteLabel = false }: { whiteLabel?: boolean }) {
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-48 -left-32 h-[440px] w-[440px] rounded-full bg-[#C9E85A]" />
 
       <header className="relative z-10 mx-auto flex w-full max-w-[1180px] items-center justify-between px-5 pt-6 sm:px-8 sm:pt-8">
-        <Link href="/" aria-label="Digicardo home">
-          <DigicardoLogo size="md" />
+        <Link href="/" aria-label="Tapwo home">
+          <TapwoLogo size="md" />
         </Link>
         <Link href="/" className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-[14px] font-semibold shadow-[0_10px_30px_-14px_rgba(28,18,69,0.35)] transition-transform hover:-translate-y-0.5">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -138,8 +138,8 @@ export function CardNotFound({ whiteLabel = false }: { whiteLabel?: boolean }) {
           <p className="mx-auto mt-5 max-w-[520px] text-lg font-medium leading-8 text-[#2E2563] lg:mx-0">
             {handle ? (
               <>
-                There&apos;s no Digicardo at{" "}
-                <span className="whitespace-nowrap rounded-lg bg-white/70 px-2 py-0.5 font-bold text-[#1C1245]">digicardo.app/{handle}</span>. It may have been renamed or
+                There&apos;s no Tapwo at{" "}
+                <span className="whitespace-nowrap rounded-lg bg-white/70 px-2 py-0.5 font-bold text-[#1C1245]">tapwo.in/{handle}</span>. It may have been renamed or
                 removed — or the name is free for you to take.
               </>
             ) : (

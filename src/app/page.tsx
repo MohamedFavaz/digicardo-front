@@ -42,7 +42,7 @@ function structuredData() {
   const product = {
     "@type": "Product",
     "@id": `${SITE_URL}/#product`,
-    name: "Digicardo Digital Business Card",
+    name: "Tapwo Digital Business Card",
     description:
       "A digital business card (digital visiting card) with its own link, QR code and NFC support — save contact, WhatsApp, call, UPI payments, location, gallery and enquiries in one page.",
     brand: { "@id": `${SITE_URL}/#organization` },

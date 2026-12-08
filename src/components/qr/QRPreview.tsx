@@ -2,7 +2,7 @@
 "use client";
 
 import * as React from "react";
-import { LogoMark } from "@/components/ui/DigicardoLogo";
+import { LogoMark } from "@/components/ui/TapwoLogo";
 import { Button } from "@/components/ui/button";
 import {
   Download,
@@ -46,7 +46,7 @@ export function QRPreview({
 
   const publicUrl = typeof window !== "undefined"
     ? `${window.location.origin}/${username}`
-    : `https://digicardo.app/${username}`;
+    : `https://tapwo.in/${username}`;
 
   // Deterministic Credential ID
   const credentialId = React.useMemo(() => {
@@ -88,7 +88,7 @@ export function QRPreview({
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `digicardo-qr-${username}.svg`;
+    link.download = `tapwo-qr-${username}.svg`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -115,7 +115,7 @@ export function QRPreview({
         const pngUrl = canvas.toDataURL("image/png");
         const a = document.createElement("a");
         a.href = pngUrl;
-        a.download = `digicardo-qr-${username}.png`;
+        a.download = `tapwo-qr-${username}.png`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -205,7 +205,7 @@ export function QRPreview({
                   <span>Point camera to connect</span>
                 </div>
                 <span className="inline-block font-mono text-[10px] font-bold text-muted-foreground truncate max-w-[240px]">
-                  digicardo.app/{username}
+                  tapwo.in/{username}
                 </span>
               </div>
             </div>
@@ -229,7 +229,7 @@ export function QRPreview({
                 <div className="flex items-center gap-2">
                   <LogoMark size={28} />
                   <span className="text-[10px] font-mono font-bold tracking-[0.25em] text-white/90">
-                    DIGICARDO
+                    TAPWO
                   </span>
                 </div>
 
@@ -263,7 +263,7 @@ export function QRPreview({
             <div className="mt-3.5 pt-2.5 border-t border-white/10 flex items-center justify-between text-[9px] font-mono text-zinc-400">
               <span>{credentialId}</span>
               <span className="truncate max-w-[140px] text-zinc-300 font-semibold">
-                digicardo.app/{username}
+                tapwo.in/{username}
               </span>
             </div>
           </div>
@@ -344,7 +344,7 @@ export function QRPreview({
             <div className="text-center pt-1">
               <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold text-muted-foreground bg-muted/60 px-3.5 py-1 rounded-full border border-border/60">
                 <Lock className="w-3 h-3 text-emerald-500" />
-                <span>digicardo.app/{username}</span>
+                <span>tapwo.in/{username}</span>
               </span>
             </div>
           </div>

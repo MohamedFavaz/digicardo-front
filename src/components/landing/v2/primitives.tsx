@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-/** Landing palette — calm off-white canvas, ink type, Digicardo violet + lime accents. */
+/** Landing palette — calm off-white canvas, ink type, Tapwo violet + lime accents. */
 export const V = {
   bg: "#F6F6F3",
   ink: "#121018",

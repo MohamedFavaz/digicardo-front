@@ -85,7 +85,7 @@ const PREFERENCES: PreferenceRow[] = [
   {
     key: "in_app_enabled",
     label: "Dashboard In-App Feed",
-    description: "Real-time alerts displayed inside the Digicardo bell icon notification center.",
+    description: "Real-time alerts displayed inside the Tapwo bell icon notification center.",
     icon: <Bell className="h-4 w-4" />,
     badgeBg: "bg-brand-50 border-brand-200/80",
     badgeText: "text-brand-600",
@@ -169,7 +169,7 @@ export default function NotificationSettingsPage() {
               Communication Channels
             </h2>
             <p className="text-xs text-muted-foreground font-medium">
-              Control how and when Digicardo sends you alerts and summary reports.
+              Control how and when Tapwo sends you alerts and summary reports.
             </p>
           </div>
         </div>

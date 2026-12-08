@@ -3,12 +3,12 @@
 import * as React from "react";
 import { IndianRupee, MessageCircle, Nfc, QrCode, UserPlus } from "lucide-react";
 import { TemplatePhone } from "@/components/marketing/TemplatePhone";
-import { TapGlyph } from "@/components/ui/DigicardoLogo";
+import { TapGlyph } from "@/components/ui/TapwoLogo";
 import { SocialIcon, WhatsAppGlyph } from "@/templates/shared/SocialIcon";
 import { cn } from "@/lib/utils";
 
 /**
- * Landing hero visual: a small 3D scene about Digicardo — the example card on a tilted phone,
+ * Landing hero visual: a small 3D scene about Tapwo — the example card on a tilted phone,
  * an NFC smart card floating in front, a spinning QR cube, social bubbles and "it works"
  * notifications at different depths. It flies in on load, floats, tilts towards the mouse and
  * leans back as the hero scrolls away. Pure CSS 3D (no WebGL); everything stays still for
@@ -95,7 +95,7 @@ function Toast({ icon, tone, title, text }: { icon: React.ReactNode; tone: strin
   );
 }
 
-/** The physical NFC card Digicardo sells, floating in front of the phone. */
+/** The physical NFC card Tapwo sells, floating in front of the phone. */
 function NfcCard() {
   return (
     <div
@@ -108,7 +108,7 @@ function NfcCard() {
         <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-white/15">
           <TapGlyph className="h-[18px] w-[18px]" color="#FFFFFF" />
         </span>
-        <span className="text-[13px] font-semibold tracking-wide">Digicardo</span>
+        <span className="text-[13px] font-semibold tracking-wide">Tapwo</span>
       </div>
       <svg viewBox="0 0 40 30" className="mt-4 h-[26px] w-[34px]">
         <rect x="0.5" y="0.5" width="39" height="29" rx="6" fill="#E9C46A" stroke="#B88A2B" />

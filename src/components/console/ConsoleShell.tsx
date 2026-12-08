@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Loader2, LogOut, MoreHorizontal, X, type LucideIcon } from "lucide-react";
-import { TapGlyph } from "@/components/ui/DigicardoLogo";
+import { TapwoLogo } from "@/components/ui/TapwoLogo";
 import { BrandLoader } from "@/components/ui/BrandLoader";
 import { nestlyThemeClass } from "@/lib/fonts/nestly";
 import { NestlyConsoleSidebar } from "./NestlyConsoleSidebar";
@@ -138,8 +138,8 @@ export function ConsoleShell({
 
       {/* Phone header */}
       <header className="sticky top-0 z-30 flex h-14 items-center justify-between bg-[#F3F2EE]/70 px-4 backdrop-blur-md md:hidden">
-        <Link href={homeHref} prefetch={false} className="flex items-center gap-2" aria-label="Digicardo home">
-          <span className="flex items-center gap-1.5"><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#343C22]"><TapGlyph className="h-4 w-4" color="#FFFFFF" /></span><span className="text-[17px] font-medium tracking-tight text-[#121212]">Digicardo</span></span>
+        <Link href={homeHref} prefetch={false} className="flex items-center gap-2" aria-label="Tapwo home">
+          <TapwoLogo size="sm" />
           <span className="rounded-full border border-white bg-white/70 px-2 py-0.5 text-xs font-medium text-[#5E6054]">{role}</span>
         </Link>
         {primaryAction && PrimaryIcon && (

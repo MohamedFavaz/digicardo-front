@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    /* ── Digicardo Design System v6 — Standard ──
+    /* ── Tapwo Design System v6 — Standard ──
        One look for the whole app (docs/editor-redesign-plan.md §3.5, ADR-033):
        calm neutrals, ONE brand accent (violet #5B3FE4), Inter, borders first.
        Card templates do NOT use these tokens — they take colours from the user's theme. */

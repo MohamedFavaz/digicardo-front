@@ -6,7 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/lib/hooks/use-auth";
 import { useShellProfile } from "@/lib/hooks/use-shell-profile";
 import { cn } from "@/lib/utils";
-import { TapGlyph } from "@/components/ui/DigicardoLogo";
+import { TapwoLogo } from "@/components/ui/TapwoLogo";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { MOBILE_MORE, MOBILE_TABS, isNavItemActive } from "./nav-config";
 import { useUnreadCount } from "@/lib/hooks/use-unread-count";
@@ -19,8 +19,8 @@ export function MobileTopHeader() {
 
   return (
     <header className="flex h-14 items-center justify-between bg-[#F3F2EE]/70 px-4 backdrop-blur-md md:hidden">
-      <Link href="/dashboard" prefetch={false} aria-label="Digicardo home">
-        <span className="flex items-center gap-1.5"><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#343C22]"><TapGlyph className="h-4 w-4" color="#FFFFFF" /></span><span className="text-[17px] font-medium tracking-tight text-[#121212]">Digicardo</span></span>
+      <Link href="/dashboard" prefetch={false} aria-label="Tapwo home">
+        <TapwoLogo size="sm" />
       </Link>
       <div className="flex items-center gap-1.5">
         {username && (

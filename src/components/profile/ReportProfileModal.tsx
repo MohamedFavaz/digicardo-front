@@ -78,7 +78,7 @@ export function ReportProfileModal({ username }: ReportProfileModalProps) {
                   Report Received
                 </h3>
                 <p className="mt-2 text-xs text-neutral-500">
-                  Thank you for helping keep Digicardo safe. Our Trust & Safety team will investigate this profile.
+                  Thank you for helping keep Tapwo safe. Our Trust & Safety team will investigate this profile.
                 </p>
                 <button
                   onClick={handleClose}

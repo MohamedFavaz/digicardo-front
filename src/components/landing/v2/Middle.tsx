@@ -19,7 +19,7 @@ import {
   QrCode,
   Star,
 } from "lucide-react";
-import { DigicardoLogo, TapGlyph } from "@/components/ui/DigicardoLogo";
+import { TapwoLogo, TapGlyph } from "@/components/ui/TapwoLogo";
 import { cn } from "@/lib/utils";
 import { EASE, Eyebrow, Marquee, ScrollWords, V, WordReveal, heading, useMedia, useSectionProgress } from "./primitives";
 import { TEMPLATES } from "./Top";
@@ -27,7 +27,7 @@ import { TEMPLATES } from "./Top";
 // ── Scroll statement: words light up, then a stack of cards deals out into a row ─
 
 const STATEMENT =
-  "Whether you run a café, a clinic or a sales team, Digicardo puts your contact, services and payments in one card your customers keep.";
+  "Whether you run a café, a clinic or a sales team, Tapwo puts your contact, services and payments in one card your customers keep.";
 const STATEMENT_ACCENT = { café: V.violet, clinic: V.violet, team: V.violet, keep: V.violet } as Record<string, string>;
 // Small icons that sit after a word (keys are the word without punctuation).
 const STATEMENT_ICON_KEYS: Record<string, React.ReactNode> = {
@@ -123,7 +123,7 @@ export function StatementSection() {
           );
         })}
       </motion.ul>
-      <p className="mt-8 text-center text-[14px] text-[#8D8998]">Real cards, made with Digicardo templates.</p>
+      <p className="mt-8 text-center text-[14px] text-[#8D8998]">Real cards, made with Tapwo templates.</p>
     </section>
   );
 }
@@ -288,7 +288,7 @@ export function PeopleWall() {
         <TapGlyph className="mx-auto h-7 w-7" />
         <WordReveal id="people-title" text={"You'll find yourself\namong us."} className={cn("mt-5 text-[40px] text-[#121018] sm:text-[60px]", heading)} />
         <p className="mx-auto mt-5 max-w-[420px] text-[16px] leading-7 text-[#6B6779]">
-          Doctors, designers, shop owners and sales teams use Digicardo to be remembered after the first hello.
+          Doctors, designers, shop owners and sales teams use Tapwo to be remembered after the first hello.
         </p>
       </div>
       <FaceRow faces={FACES.slice(9)} reverse y={bottomY} />
@@ -323,7 +323,7 @@ function NfcCard() {
           style={{ backgroundPositionX: shine }}
         />
         <div className="flex items-start justify-between">
-          <DigicardoLogo size="xs" wordmarkClassName="text-white" />
+          <TapwoLogo size="xs" wordmarkClassName="text-white" />
           <Nfc className="h-6 w-6 text-white/80" aria-hidden="true" />
         </div>
         <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">

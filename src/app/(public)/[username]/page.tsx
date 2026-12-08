@@ -106,7 +106,8 @@ export async function generateMetadata({
   const meta = resolveProfileMetadata(profile);
 
   return {
-    title: meta.title,
+    // meta.title already ends with the brand; skip the layout's "| Tapwo" suffix.
+    title: { absolute: meta.title },
     description: meta.description,
     keywords: meta.keywords.length > 0 ? meta.keywords : undefined,
     alternates: {
@@ -127,7 +128,7 @@ export async function generateMetadata({
       title: meta.ogTitle,
       description: meta.ogDescription,
       url: meta.canonicalUrl,
-      siteName: profile.agent_domain ? (profile.agent_brand?.name ?? undefined) : "Digicardo",
+      siteName: profile.agent_domain ? (profile.agent_brand?.name ?? undefined) : "Tapwo",
       username: profile.username,
       images: [
         {

@@ -286,7 +286,7 @@ export default function AgentSitePage() {
       )}
       {site.landing_disabled && (
         <p className="flex items-start gap-2 rounded-2xl border border-[#F5C2C2] bg-[#FDECEC] p-3 text-sm text-[#991B1B]">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> An admin has turned your page off. You can keep editing; contact the Digicardo team to turn it back on.
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> An admin has turned your page off. You can keep editing; contact the Tapwo team to turn it back on.
         </p>
       )}
 
@@ -366,7 +366,7 @@ export default function AgentSitePage() {
                     />
                   </div>
                   <p className="mt-1.5 text-[13px] text-muted-foreground">
-                    {site.domain ? `Your domain ${site.domain} is being connected by the Digicardo team.` : "Want your own domain (like yourbrand.in)? Ask the Digicardo team — they can connect it for you."}
+                    {site.domain ? `Your domain ${site.domain} is being connected by the Tapwo team.` : "Want your own domain (like yourbrand.in)? Ask the Tapwo team — they can connect it for you."}
                   </p>
                 </div>
               )}

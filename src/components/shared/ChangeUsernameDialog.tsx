@@ -34,7 +34,7 @@ export function ChangeUsernameDialog({
   const [saving, setSaving] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const inputId = React.useId();
-  const host = typeof window !== "undefined" ? window.location.host : "digicardo";
+  const host = typeof window !== "undefined" ? window.location.host : "tapwo.in";
 
   React.useEffect(() => {
     if (open) {

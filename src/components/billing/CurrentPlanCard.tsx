@@ -28,7 +28,7 @@ export function CurrentPlanCard({
   onResumeSubscription,
 }: CurrentPlanCardProps) {
   const planName = plan?.name || "Free Forever Plan";
-  const planDesc = plan?.description || "Essential link sharing with 1 profile identity and standard Digicardo features.";
+  const planDesc = plan?.description || "Essential link sharing with 1 profile identity and standard Tapwo features.";
   const isCanceled = Boolean(subscription?.cancel_at_period_end);
 
   const formattedPeriodEnd = subscription?.current_period_end

@@ -23,7 +23,7 @@ describe("seoApi Client", () => {
       og_title: "My Social Card",
       og_description: "Check out my profile.",
       og_image_media_id: "01M0MED123",
-      og_image_url: "https://Digicardo.app/media/og.png",
+      og_image_url: "https://tapwo.in/media/og.png",
       indexable: true,
     };
 

@@ -34,7 +34,7 @@ export function DomainsEmptyState({
           Make your page truly yours 🌐
         </h3>
         <p className="text-xs sm:text-sm text-muted-foreground font-medium leading-relaxed">
-          Connect your own branded domain like <strong className="text-foreground">yourname.com</strong> or <strong className="text-foreground">links.studio.com</strong> instead of using the default Digicardo address.
+          Connect your own branded domain like <strong className="text-foreground">yourname.com</strong> or <strong className="text-foreground">links.studio.com</strong> instead of using the default Tapwo address.
         </p>
       </div>
 

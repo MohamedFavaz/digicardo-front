@@ -2,7 +2,7 @@
 "use client";
 
 import * as React from "react";
-import { LogoMark } from "@/components/ui/DigicardoLogo";
+import { LogoMark } from "@/components/ui/TapwoLogo";
 import {
   RotateCw,
   CheckCircle2,
@@ -207,7 +207,7 @@ export function NFCCardPreview({
 
   const publicUrl = typeof window !== "undefined"
     ? `${window.location.origin}/${username}`
-    : `https://digicardo.app/${username}`;
+    : `https://tapwo.in/${username}`;
 
   // Deterministic Card Serial Number for luxury feel
   const serialNumber = React.useMemo(() => {
@@ -311,7 +311,7 @@ export function NFCCardPreview({
                 <LogoMark size={28} />
                 <div className="text-left leading-none space-y-0.5">
                   <span className={cn("text-[10px] sm:text-[11px] font-mono font-bold tracking-[0.2em] sm:tracking-[0.25em] block drop-shadow-sm", theme.textColor)}>
-                    DIGICARDO
+                    TAPWO
                   </span>
                   <span className={cn("text-[7px] sm:text-[8px] font-mono font-bold tracking-widest uppercase opacity-90 block", theme.subtextColor)}>
                     {theme.tier}
@@ -357,7 +357,7 @@ export function NFCCardPreview({
               <div className="flex items-center gap-1 sm:gap-1.5 min-w-0">
                 <Globe className={cn("w-2.5 h-2.5 sm:w-3 sm:h-3 opacity-80 flex-shrink-0", theme.subtextColor)} />
                 <span className={cn("text-[9px] sm:text-[10px] font-mono font-bold tracking-wider drop-shadow-xs truncate", theme.textColor)}>
-                  digicardo.app/{username}
+                  tapwo.in/{username}
                 </span>
               </div>
             </div>
@@ -404,7 +404,7 @@ export function NFCCardPreview({
                     <span className="truncate">Instant Redirection</span>
                   </div>
                   <p className={cn("text-[9px] sm:text-[10px] font-mono truncate text-white/90")}>
-                    digicardo.app/{username}
+                    tapwo.in/{username}
                   </p>
                 </div>
               </div>
@@ -421,7 +421,7 @@ export function NFCCardPreview({
             {/* Bottom Back Footer */}
             <div className="flex items-center justify-between text-[7px] sm:text-[8px] font-mono text-white/60 pt-1 border-t border-white/20 z-10">
               <span className="truncate mr-2">TAP NFC TO CONNECT</span>
-              <span className="font-bold text-white/80 flex-shrink-0">DIGICARDO</span>
+              <span className="font-bold text-white/80 flex-shrink-0">TAPWO</span>
             </div>
           </div>
         )}

@@ -370,7 +370,7 @@ export default function MyLinksPage() {
                                   : "text-primary hover:underline"
                                   }`}
                               >
-                                <span>digicardo.app/{u.username}</span>
+                                <span>tapwo.in/{u.username}</span>
                                 <ExternalLink className="w-3 h-3" />
                               </a>
                               <button

@@ -174,7 +174,7 @@ export default function RequestAccessPage() {
   }
 
   return (
-    <AuthLayout title="Get your Digicardo" subtitle="Tell us about you and we'll set up your card. Your sign-in details arrive by email.">
+    <AuthLayout title="Get your Tapwo" subtitle="Tell us about you and we'll set up your card. Your sign-in details arrive by email.">
       <form onSubmit={handleSubmit} className="space-y-6" noValidate>
         {error && (
           <div role="alert" className="flex items-start gap-2.5 rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
@@ -259,7 +259,7 @@ export default function RequestAccessPage() {
             hint={
               desiredHandle ? (
                 <>
-                  Your card: <span className="font-medium text-foreground">digicardo.in/{desiredHandle}</span>
+                  Your card: <span className="font-medium text-foreground">tapwo.in/{desiredHandle}</span>
                 </>
               ) : (
                 "Letters, numbers, - and _ only."

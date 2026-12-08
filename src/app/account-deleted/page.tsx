@@ -4,7 +4,7 @@ import * as React from 'react';
 import Link from 'next/link';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
 
-import { DigicardoLogo } from '@/components/ui/DigicardoLogo';
+import { TapwoLogo } from '@/components/ui/TapwoLogo';
 
 export default function AccountDeletedPage() {
   return (
@@ -13,7 +13,7 @@ export default function AccountDeletedPage() {
         {/* Logo */}
         <div className="mb-8 text-center">
           <Link href="/" className="inline-block">
-            <DigicardoLogo size="md" wordmarkClassName="text-white" />
+            <TapwoLogo size="md" wordmarkClassName="text-white" />
           </Link>
         </div>
 
@@ -27,7 +27,7 @@ export default function AccountDeletedPage() {
             Your account and all associated profiles, custom domains, and content blocks have been permanently scheduled for deletion.
           </p>
           <p className="mt-2 text-xs text-zinc-500">
-            Thank you for being part of the Digicardo creator community.
+            Thank you for being part of the Tapwo creator community.
           </p>
 
           <div className="mt-8 pt-4 border-t border-zinc-800">

@@ -9,9 +9,9 @@ describe("Domain Hostname Utilities", () => {
   });
 
   it("detects system domains accurately", () => {
-    expect(isSystemDomain("Digicardo.app")).toBe(true);
-    expect(isSystemDomain("www.Digicardo.app")).toBe(true);
-    expect(isSystemDomain("app.Digicardo.app")).toBe(true);
+    expect(isSystemDomain("tapwo.in")).toBe(true);
+    expect(isSystemDomain("www.tapwo.in")).toBe(true);
+    expect(isSystemDomain("app.tapwo.in")).toBe(true);
     expect(isSystemDomain("localhost")).toBe(true);
     expect(isSystemDomain("localhost:3000")).toBe(true);
     expect(isSystemDomain("127.0.0.1")).toBe(true);
@@ -29,7 +29,7 @@ describe("Domain Hostname Utilities", () => {
     expect(validateDomainInput("alexrivers.com/profile").isValid).toBe(false);
     expect(validateDomainInput("alexrivers.com:443").isValid).toBe(false);
     expect(validateDomainInput("localhost").isValid).toBe(false);
-    expect(validateDomainInput("Digicardo.app").isValid).toBe(false);
+    expect(validateDomainInput("tapwo.in").isValid).toBe(false);
     expect(validateDomainInput("invalid_domain").isValid).toBe(false);
   });
 });

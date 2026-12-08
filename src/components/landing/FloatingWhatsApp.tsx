@@ -9,7 +9,7 @@ const CONTACTS = [
   { name: "Sales & enquiries", raw: "919526390381", tel: "+919526390381", display: "+91 95263 90381" },
 ];
 
-const TEXT = encodeURIComponent("Hi Digicardo, I'd like to know more about the digital business card.");
+const TEXT = encodeURIComponent("Hi Tapwo, I'd like to know more about the digital business card.");
 
 /**
  * Floating "Chat with us" launcher: a dark pill (a rounded square on phones) that opens a small
@@ -33,7 +33,7 @@ export function FloatingWhatsApp() {
           <motion.div
             id={panelId}
             role="dialog"
-            aria-label="Chat with Digicardo"
+            aria-label="Chat with Tapwo"
             initial={{ opacity: 0, y: 12, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.97 }}
@@ -42,7 +42,7 @@ export function FloatingWhatsApp() {
           >
             <div className="flex items-start justify-between gap-3 bg-[#121018] p-5 text-white">
               <div>
-                <p className="text-[16px] font-semibold">Talk to Digicardo</p>
+                <p className="text-[16px] font-semibold">Talk to Tapwo</p>
                 <p className="mt-1 flex items-center gap-1.5 text-[12px] text-white/70">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#DAF56B]" aria-hidden="true" />
                   Usually replies within minutes

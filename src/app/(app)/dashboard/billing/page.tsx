@@ -239,7 +239,7 @@ export default function BillingPage() {
                   <span>7 Days Analytics History</span>
                 </li>
                 <li className="flex items-center gap-2 text-muted-foreground">
-                  <span>Standard Digicardo Badge</span>
+                  <span>Standard Tapwo Badge</span>
                 </li>
               </ul>
             </div>
@@ -299,7 +299,7 @@ export default function BillingPage() {
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-brand-600 shrink-0" />
-                  <span><strong>Remove Digicardo Badge</strong></span>
+                  <span><strong>Remove Tapwo Badge</strong></span>
                 </li>
               </ul>
             </div>

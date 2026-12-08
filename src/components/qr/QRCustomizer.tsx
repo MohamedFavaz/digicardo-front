@@ -362,7 +362,7 @@ export function QRCustomizer({
 
         <div className="grid grid-cols-2 gap-3">
           {[
-            { id: "badge" as const, label: "Digicardo Logo", desc: "Official Digicardo Insignia" },
+            { id: "badge" as const, label: "Tapwo Logo", desc: "Official Tapwo Insignia" },
             { id: "none" as const, label: "Pure Minimalist", desc: "Clean uninterrupted QR pattern" },
           ].map((opt) => {
             const isSelected = centerLogo === opt.id;

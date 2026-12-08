@@ -57,7 +57,7 @@ export function AddBlockSheet({
               </span>
             </div>
             <p className="text-xs text-muted-foreground font-medium">
-              Choose a building block to showcase on your Digicardo page
+              Choose a building block to showcase on your Tapwo page
             </p>
           </div>
 

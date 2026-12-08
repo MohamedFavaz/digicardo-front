@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Mail, Menu, MessageCircle, Nfc, QrCode, Share2, X } from "lucide-react";
 import { useAuth } from "@/lib/hooks/use-auth";
-import { DigicardoLogo } from "@/components/ui/DigicardoLogo";
+import { TapwoLogo } from "@/components/ui/TapwoLogo";
 import { TemplatePhone } from "@/components/marketing/TemplatePhone";
 import { SocialIcon } from "@/templates/shared/SocialIcon";
 import { cn } from "@/lib/utils";
@@ -14,7 +14,7 @@ import { Hero3D } from "./Hero3D";
 
 /**
  * Bold, colour-blocked landing page (full-bleed sections, oversized type, pill buttons).
- * Palette: lime / violet / plum / lavender / cream — Digicardo's violet stays the anchor.
+ * Palette: lime / violet / plum / lavender / cream — Tapwo's violet stays the anchor.
  */
 export const C = {
   lime: "#DAF56B",
@@ -82,8 +82,8 @@ export function NavBar() {
   return (
     <header className="fixed inset-x-0 top-3 z-50 px-3 sm:top-5 sm:px-6">
       <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-3 rounded-full bg-white px-3 pl-5 shadow-[0_10px_40px_-12px_rgba(28,18,69,0.25)] sm:h-[72px] sm:pl-7">
-        <Link href="/" aria-label="Digicardo home" onClick={() => setOpen(false)}>
-          <DigicardoLogo size="md" />
+        <Link href="/" aria-label="Tapwo home" onClick={() => setOpen(false)}>
+          <TapwoLogo size="md" />
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {LINKS.map((l) => (
@@ -167,7 +167,7 @@ export function ClaimForm({
   return (
     <form onSubmit={submit} className={cn("flex w-full max-w-[560px] flex-col gap-3 sm:flex-row", className)}>
       <label htmlFor={id} className="flex h-16 w-full shrink-0 cursor-text items-center rounded-2xl bg-white px-5 sm:w-auto sm:flex-1 text-[17px] shadow-[inset_0_0_0_2px_transparent] focus-within:shadow-[inset_0_0_0_2px_#1C1245]">
-        <span className="select-none text-[#8C879C]">digicardo.app/</span>
+        <span className="select-none text-[#8C879C]">tapwo.in/</span>
         <input
           id={id}
           value={handle}
@@ -279,7 +279,7 @@ export function ShareSection() {
             Share your card anywhere you like!
           </h2>
           <p className="mt-6 max-w-lg text-lg leading-8 text-white/80">
-            Put your Digicardo link in your WhatsApp, Instagram and email. Print your QR code on the counter, or tap an NFC card on any
+            Put your Tapwo link in your WhatsApp, Instagram and email. Print your QR code on the counter, or tap an NFC card on any
             phone — it opens instantly, no app needed.
           </p>
           <Pill href="/register" className="mt-9" style={{ background: C.pink, color: C.plum }}>
@@ -311,7 +311,7 @@ export function ShareSection() {
               <span className="flex h-7 w-7 items-center justify-center rounded-full" style={{ background: C.lime }}>
                 <span className="h-2 w-2 rounded-full" style={{ background: C.ink }} />
               </span>
-              digicardo.app/yourname
+              tapwo.in/yourname
             </div>
           </div>
         </Reveal>

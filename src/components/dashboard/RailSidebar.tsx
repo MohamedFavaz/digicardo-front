@@ -7,7 +7,7 @@ import { ExternalLink, LogOut, Settings, ShieldCheck } from "lucide-react";
 import { useAuth } from "@/lib/hooks/use-auth";
 import { useShellProfile } from "@/lib/hooks/use-shell-profile";
 import { useUnreadCount } from "@/lib/hooks/use-unread-count";
-import { TapGlyph } from "@/components/ui/DigicardoLogo";
+import { LogoMark } from "@/components/ui/TapwoLogo";
 import { cn, resolveMediaUrl } from "@/lib/utils";
 import { DASHBOARD_NAV, DASHBOARD_SETTINGS_NAV, isNavItemActive, type DashboardNavItem } from "./nav-config";
 
@@ -85,8 +85,8 @@ export function RailSidebar() {
   return (
     <aside className="fixed bottom-4 left-4 top-4 z-40 hidden w-[76px] md:block">
       <div className="flex h-full flex-col items-center rounded-[38px] bg-[linear-gradient(180deg,#5A47C8_0%,#4B3BAA_45%,#3A2C8E_100%)] py-5 shadow-[0_24px_48px_-18px_rgba(58,44,142,0.75)]">
-        <Link href="/dashboard" prefetch={false} aria-label="Digicardo home" className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/20">
-          <TapGlyph className="h-6 w-6" color="#FFFFFF" />
+        <Link href="/dashboard" prefetch={false} aria-label="Tapwo home" className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/20">
+          <LogoMark size={36} />
         </Link>
 
         <nav aria-label="Main" className="flex flex-1 flex-col items-center gap-2.5">

@@ -4,7 +4,7 @@ import * as React from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { Mail, CheckCircle2, XCircle, Send, Loader2 } from 'lucide-react';
-import { DigicardoLogo } from '@/components/ui/DigicardoLogo';
+import { TapwoLogo } from '@/components/ui/TapwoLogo';
 import { resendVerificationEmail } from '@/lib/api/password-reset';
 import { apiClient } from '@/lib/api/client';
 
@@ -61,7 +61,7 @@ export default function VerifyEmailPage() {
         {/* Logo */}
         <div className="mb-8 text-center">
           <Link href="/" className="inline-block">
-            <DigicardoLogo size="md" wordmarkClassName="text-white" />
+            <TapwoLogo size="md" wordmarkClassName="text-white" />
           </Link>
         </div>
 

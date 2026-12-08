@@ -59,7 +59,7 @@ export const FeatureGate: React.FC<FeatureGateProps> = ({
           {title || "Unlock This Feature with Pro"}
         </h3>
         <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-md mx-auto mt-1 mb-4">
-          {description || "This capability is part of Digicardo Pro and Business subscriptions. Upgrade to unlock immediate access."}
+          {description || "This capability is part of Tapwo Pro and Business subscriptions. Upgrade to unlock immediate access."}
         </p>
         <Button
           onClick={() => setShowUpgradeModal(true)}

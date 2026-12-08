@@ -56,7 +56,7 @@ export function splitSetCookies(setCookieHeader: string | string[] | null | unde
 }
 
 /**
- * Rewrites upstream Laravel cookies to first-party Digicardo cookies.
+ * Rewrites upstream Laravel cookies to first-party Tapwo cookies.
  */
 export function rewriteUpstreamCookie(cookieStr: string): string {
   let rewritten = cookieStr;

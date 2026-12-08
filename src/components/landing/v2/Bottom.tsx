@@ -21,14 +21,14 @@ import {
   Sparkles,
   Star,
 } from "lucide-react";
-import { DigicardoLogo, TapGlyph } from "@/components/ui/DigicardoLogo";
+import { TapwoLogo, TapGlyph } from "@/components/ui/TapwoLogo";
 import { cn } from "@/lib/utils";
 import { HOME_FAQS } from "@/lib/seo";
 import { EASE, Eyebrow, Marquee, PillLink, V, WordReveal, heading } from "./primitives";
 import { TEMPLATES } from "./Top";
 
-const WA_TEXT = encodeURIComponent("Hi Digicardo, I'd like to know more about the digital business card.");
-const WA_PARTNER = encodeURIComponent("Hi Digicardo, I'd like to become a Digicardo partner.");
+const WA_TEXT = encodeURIComponent("Hi Tapwo, I'd like to know more about the digital business card.");
+const WA_PARTNER = encodeURIComponent("Hi Tapwo, I'd like to become a Tapwo partner.");
 
 // ── Templates: horizontal rail with progress bar ──────────────────────────────────
 
@@ -268,7 +268,7 @@ function ClaimInline() {
       className="flex w-full max-w-[440px] items-center gap-1 rounded-full bg-white p-1.5 pl-5"
     >
       <label htmlFor={id} className="flex min-w-0 flex-1 items-center text-[15px]">
-        <span className="select-none text-[#8D8998]">digicardo.in/</span>
+        <span className="select-none text-[#8D8998]">tapwo.in/</span>
         <input
           id={id}
           value={handle}
@@ -327,7 +327,7 @@ export function CtaCards() {
               Become a<br />
               partner.
             </h3>
-            <p className="mt-3 max-w-[380px] text-[15px] leading-6 text-[#6B6779]">Sell Digicardo cards to businesses near you and manage all your clients from one partner portal.</p>
+            <p className="mt-3 max-w-[380px] text-[15px] leading-6 text-[#6B6779]">Sell Tapwo cards to businesses near you and manage all your clients from one partner portal.</p>
             <div className="mt-auto flex flex-wrap gap-2 pt-6">
               <PillLink href={`https://wa.me/918593048536?text=${WA_PARTNER}`}>
                 <MessageCircle className="h-4 w-4" aria-hidden="true" /> Apply on WhatsApp
@@ -430,7 +430,7 @@ export function Footer() {
       <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[32px] bg-[#ECEBE6] px-6 pb-8 pt-12 sm:rounded-[44px] sm:px-12 sm:pt-16">
         <div className="relative grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <DigicardoLogo size="md" />
+            <TapwoLogo size="md" />
             <p className="mt-5 text-[22px] font-medium tracking-[-0.03em] text-[#121018]">Your card, your business.</p>
             <p className="mt-2 max-w-[300px] text-[14px] leading-6 text-[#6B6779]">Digital business cards and NFC cards for people who meet customers.</p>
           </div>
@@ -456,10 +456,10 @@ export function Footer() {
           ))}
         </div>
         <p aria-hidden="true" className="pointer-events-none mt-12 select-none text-center text-[18vw] font-semibold leading-[0.8] tracking-[-0.07em] text-[#121018]/[0.06] lg:text-[260px]">
-          digicardo
+          tapwo
         </p>
         <div className="relative mt-6 flex flex-col items-start justify-between gap-3 border-t border-[#121018]/10 pt-6 text-[13px] text-[#8D8998] sm:flex-row sm:items-center sm:pr-48">
-          <span suppressHydrationWarning>© {new Date().getFullYear()} Digicardo. All rights reserved.</span>
+          <span suppressHydrationWarning>© {new Date().getFullYear()} Tapwo. All rights reserved.</span>
           <span>Made in India · Share by link, QR &amp; NFC</span>
         </div>
       </div>

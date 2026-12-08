@@ -70,7 +70,7 @@ export const UpgradeDialog: React.FC<UpgradeDialogProps> = ({
                 <Sparkles className="w-3.5 h-3.5" /> Unlock Premium Capabilities
               </span>
               <DialogTitle className="text-2xl font-bold text-zinc-900 dark:text-white">
-                Upgrade Your Digicardo Platform
+                Upgrade Your Tapwo Platform
               </DialogTitle>
               <DialogDescription className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
                 Scale your presence with custom domains, premium blocks, deep analytics, and zero branding.
@@ -171,7 +171,7 @@ export const UpgradeDialog: React.FC<UpgradeDialogProps> = ({
                 </div>
                 <div className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                  <span><strong>Remove Digicardo Branding</strong></span>
+                  <span><strong>Remove Tapwo Branding</strong></span>
                 </div>
               </div>
             </div>

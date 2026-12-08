@@ -28,11 +28,11 @@ describe("BFF Proxy Security & Runtime Route Handler", () => {
     expect(cookies[1]).toContain("XSRF-TOKEN=xsrf123");
   });
 
-  it("rewrites laravel_session and XSRF-TOKEN to Digicardo first-party cookies", () => {
-    const laravelCookie = "laravel_session=xyz789; Path=/; Domain=api.Digicardo.app; HttpOnly";
+  it("rewrites laravel_session and XSRF-TOKEN to Tapwo first-party cookies", () => {
+    const laravelCookie = "laravel_session=xyz789; Path=/; Domain=api.tapwo.in; HttpOnly";
     const rewrittenSession = rewriteUpstreamCookie(laravelCookie);
     expect(rewrittenSession).toContain("Digicardo_session=xyz789");
-    expect(rewrittenSession).not.toContain("Domain=api.Digicardo.app");
+    expect(rewrittenSession).not.toContain("Domain=api.tapwo.in");
 
     const xsrfCookie = "XSRF-TOKEN=token456; Path=/; SameSite=Lax";
     const rewrittenXsrf = rewriteUpstreamCookie(xsrfCookie);

@@ -15,7 +15,7 @@ export function ShareProfileCard({ username = "username" }: ShareProfileCardProp
   const profileUrl =
     typeof window !== "undefined"
       ? `${window.location.origin}/${username}`
-      : `https://Digicardo.app/${username}`;
+      : `https://tapwo.in/${username}`;
 
   const handleCopy = async () => {
     try {

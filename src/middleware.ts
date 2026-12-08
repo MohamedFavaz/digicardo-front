@@ -34,12 +34,12 @@ export async function middleware(request: NextRequest) {
     return response;
   }
 
-  // 1. If request is to a Digicardo system domain or localhost, proceed normally
+  // 1. If request is to a Tapwo system domain or localhost, proceed normally
   if (!host || isSystemDomain(host)) {
     return NextResponse.next();
   }
 
-  // 2. Custom Domain: Resolve host to Digicardo profile username
+  // 2. Custom Domain: Resolve host to Tapwo profile username
   try {
     const resolveUrl = `${LARAVEL_INTERNAL_URL}/api/v1/internal/domains/resolve?host=${encodeURIComponent(host)}`;
     const res = await fetch(resolveUrl, {

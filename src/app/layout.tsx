@@ -29,7 +29,8 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false, email: false, address: false },
   icons: {
     icon: [
-      { url: "/logo.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
       { url: "/logo.png", type: "image/png", sizes: "512x512" },
     ],
     apple: "/apple-touch-icon.png",
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     title: SEO_TITLE,
     description: SEO_DESCRIPTION,
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Digicardo digital business card templates" }],
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Tapwo digital business card templates" }],
   },
   twitter: { card: "summary_large_image", title: SEO_TITLE, description: SEO_DESCRIPTION, images: ["/og-image.jpg"] },
   robots: {

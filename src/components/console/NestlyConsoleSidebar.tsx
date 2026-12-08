@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronsUpDown, Loader2, LogOut, Plus, type LucideIcon } from "lucide-react";
-import { TapGlyph } from "@/components/ui/DigicardoLogo";
+import { TapwoLogo } from "@/components/ui/TapwoLogo";
 import { isSidebarItemActive, type SidebarNavGroup, type SidebarNavItem } from "@/components/shell/AppSidebar";
 import { cn } from "@/lib/utils";
 
@@ -115,11 +115,8 @@ export function NestlyConsoleSidebar({
 
   return (
     <aside className="sticky top-0 hidden h-screen w-[296px] shrink-0 flex-col border-r border-[#343C22]/[0.12] px-5 py-5 md:flex">
-      <Link href={homeHref} prefetch={false} className="flex items-center gap-2 px-3" aria-label="Digicardo home">
-        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#343C22]">
-          <TapGlyph className="h-5 w-5" color="#FFFFFF" />
-        </span>
-        <span className="text-[22px] font-medium tracking-tight text-[#121212]">Digicardo</span>
+      <Link href={homeHref} prefetch={false} className="flex items-center gap-2 px-3" aria-label="Tapwo home">
+        <TapwoLogo size="md" />
         {role && <span className="ml-1 rounded-full border border-white bg-white/70 px-2 py-0.5 text-[11px] font-medium text-[#5E6054]">{role}</span>}
       </Link>
 

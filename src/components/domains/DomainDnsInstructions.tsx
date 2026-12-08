@@ -94,7 +94,7 @@ export function DomainDnsInstructions({
           </span>
           <div className="flex items-center justify-between">
             <span className="font-mono text-xs font-bold text-brand-700 truncate mr-1">
-              {dnsRecordValue || "Digicardo-verify=..."}
+              {dnsRecordValue || "tapwo-verify=..."}
             </span>
             <Button
               type="button"

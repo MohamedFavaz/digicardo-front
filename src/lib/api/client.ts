@@ -17,7 +17,7 @@ function getBaseUrl(): string {
 }
 
 /**
- * Standard HTTP request dispatcher for Digicardo
+ * Standard HTTP request dispatcher for Tapwo
  */
 export async function request<T>(
   endpoint: string,

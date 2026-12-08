@@ -373,7 +373,7 @@ export default function AdminPanelPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    const allText = `Digicardo Login Details:\nUsername: ${credentials.username}\nEmail: ${credentials.email || ""
+                    const allText = `Tapwo Login Details:\nUsername: ${credentials.username}\nEmail: ${credentials.email || ""
                       }\nPassword: ${credentials.plain_password}\nLogin URL: ${window.location.origin}/login`;
                     navigator.clipboard.writeText(allText);
                     setActionFeedback("All login details copied to clipboard!");
@@ -459,7 +459,7 @@ export default function AdminPanelPage() {
                   </label>
                   <div className="relative">
                     <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-mono text-muted-foreground font-semibold">
-                      digicardo.app/
+                      tapwo.in/
                     </span>
                     <input
                       value={form.username}

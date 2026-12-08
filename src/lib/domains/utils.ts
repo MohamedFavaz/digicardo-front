@@ -3,6 +3,9 @@
  */
 
 const SYSTEM_DOMAINS = [
+  "tapwo.in",
+  "www.tapwo.in",
+  "api.tapwo.in",
   "digicardo.app",
   "www.digicardo.app",
   "app.digicardo.app",
@@ -28,7 +31,7 @@ export function normalizeHost(rawHost: string): string {
 }
 
 /**
- * Check if a host belongs to Digicardo system domains or local development.
+ * Check if a host belongs to Tapwo system domains or local development.
  */
 export function isSystemDomain(rawHost: string): boolean {
   const host = normalizeHost(rawHost);
@@ -83,7 +86,7 @@ export function validateDomainInput(rawDomain: string): { isValid: boolean; erro
   }
 
   if (isSystemDomain(domain)) {
-    return { isValid: false, error: "Digicardo system domains cannot be claimed." };
+    return { isValid: false, error: "Tapwo system domains cannot be claimed." };
   }
 
   const labels = domain.split(".");

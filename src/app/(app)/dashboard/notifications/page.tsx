@@ -195,7 +195,7 @@ function Notifications() {
 /** Inbox: messages from visitors first, account notifications second (plan §3.4). */
 export default function InboxPage() {
   const [tab, setTab] = React.useState<Tab>("messages");
-  // Unread notifications (e.g. a message from the Digicardo team or your agent) badge the Notifications tab.
+  // Unread notifications (e.g. a message from the Tapwo team or your agent) badge the Notifications tab.
   const [unread, setUnread] = React.useState(0);
   React.useEffect(() => {
     if (tab === "notifications") {

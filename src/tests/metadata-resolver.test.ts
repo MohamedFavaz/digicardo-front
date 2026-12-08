@@ -8,14 +8,14 @@ describe("Metadata Fallback Resolver", () => {
       username: "designer",
       display_name: "Jane Designer",
       bio: "Crafting digital experiences.",
-      avatar_url: "https://Digicardo.app/media/avatar.png",
+      avatar_url: "https://tapwo.in/media/avatar.png",
       template_id: "vcard",
       seo_title: "Jane Designer | UI/UX Portfolio",
       seo_description: "Explore selected design works and case studies.",
       seo_keywords: ["ui", "ux", "portfolio"],
       og_title: "Jane Designer Projects",
       og_description: "Curated design systems and interactions.",
-      og_image_url: "https://Digicardo.app/media/custom-og.jpg",
+      og_image_url: "https://tapwo.in/media/custom-og.jpg",
       primary_custom_domain: "janedesign.com",
       indexable: true,
     };
@@ -27,7 +27,7 @@ describe("Metadata Fallback Resolver", () => {
     expect(meta.keywords).toEqual(["ui", "ux", "portfolio"]);
     expect(meta.ogTitle).toBe("Jane Designer Projects");
     expect(meta.ogDescription).toBe("Curated design systems and interactions.");
-    expect(meta.ogImage).toBe("https://Digicardo.app/media/custom-og.jpg");
+    expect(meta.ogImage).toBe("https://tapwo.in/media/custom-og.jpg");
     expect(meta.canonicalUrl).toBe("https://janedesign.com/");
     expect(meta.isIndexable).toBe(true);
   });
@@ -37,7 +37,7 @@ describe("Metadata Fallback Resolver", () => {
       username: "developer",
       display_name: "Dev Alex",
       bio: "Full stack TypeScript & PHP engineer.",
-      avatar_url: "https://Digicardo.app/media/alex.png",
+      avatar_url: "https://tapwo.in/media/alex.png",
       template_id: "vcard",
       seo_title: null,
       seo_description: null,
@@ -51,12 +51,12 @@ describe("Metadata Fallback Resolver", () => {
 
     const meta = resolveProfileMetadata(profile);
 
-    expect(meta.title).toBe("Dev Alex (@developer) — Digicardo");
+    expect(meta.title).toBe("Dev Alex (@developer) — Tapwo");
     expect(meta.description).toBe("Full stack TypeScript & PHP engineer.");
     expect(meta.ogTitle).toBe("Dev Alex");
     expect(meta.ogDescription).toBe("Full stack TypeScript & PHP engineer.");
-    expect(meta.ogImage).toBe("https://Digicardo.app/media/alex.png");
-    expect(meta.canonicalUrl).toBe("https://Digicardo.app/developer");
+    expect(meta.ogImage).toBe("https://tapwo.in/media/alex.png");
+    expect(meta.canonicalUrl).toBe("https://tapwo.in/developer");
   });
 
   it("falls back to dynamic OG image generator when no image media exists", () => {
@@ -71,10 +71,10 @@ describe("Metadata Fallback Resolver", () => {
 
     const meta = resolveProfileMetadata(profile);
 
-    expect(meta.title).toBe("@minimalist — Digicardo");
-    expect(meta.description).toBe("Find all contact details and links from @minimalist on Digicardo.");
-    expect(meta.ogImage).toBe("https://Digicardo.app/api/og/minimalist");
-    expect(meta.canonicalUrl).toBe("https://Digicardo.app/minimalist");
+    expect(meta.title).toBe("@minimalist — Tapwo");
+    expect(meta.description).toBe("Find all contact details and links from @minimalist on Tapwo.");
+    expect(meta.ogImage).toBe("https://tapwo.in/api/og/minimalist");
+    expect(meta.canonicalUrl).toBe("https://tapwo.in/minimalist");
   });
 
   it("respects indexable false flag for search robots", () => {
@@ -101,6 +101,6 @@ describe("Metadata Fallback Resolver", () => {
 
     const plain = resolveProfileMetadata(base);
     expect(plain.title).toBe("Priya Menon (@priya)");
-    expect(plain.description).not.toContain("Digicardo");
+    expect(plain.description).not.toContain("Tapwo");
   });
 });

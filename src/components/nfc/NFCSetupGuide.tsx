@@ -12,7 +12,7 @@ export function NFCSetupGuide({ username }: NFCSetupGuideProps) {
   const [copied, setCopied] = React.useState(false);
   const publicUrl = typeof window !== "undefined"
     ? `${window.location.origin}/${username}`
-    : `https://Digicardo.app/${username}`;
+    : `https://tapwo.in/${username}`;
 
   const handleCopy = async () => {
     try {

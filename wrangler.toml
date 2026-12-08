@@ -8,8 +8,8 @@ directory = ".open-next/assets"
 binding = "ASSETS"
 
 [vars]
-NEXT_PUBLIC_APP_URL = "https://Digicardo.app"
-LARAVEL_INTERNAL_API_URL = "https://api.Digicardo.app"
+NEXT_PUBLIC_APP_URL = "https://tapwo.in"
+LARAVEL_INTERNAL_API_URL = "https://api.tapwo.in"
 NEXT_PUBLIC_API_BASE_URL = "/api/bff"
 
 # KV Cache for Next.js Data Cache (Cloudflare Edge)

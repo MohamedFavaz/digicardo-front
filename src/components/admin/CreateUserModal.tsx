@@ -191,7 +191,7 @@ export function CreateUserModal({
               />
             </div>
             <p className="text-[11px] text-muted-foreground font-medium">
-              Profile URL will be: <strong className="text-foreground">Digicardo.app/{username || "username"}</strong>
+              Profile URL will be: <strong className="text-foreground">tapwo.in/{username || "username"}</strong>
             </p>
           </div>
 

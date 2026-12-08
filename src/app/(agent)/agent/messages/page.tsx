@@ -11,7 +11,7 @@ const STARTERS: Starter[] = [
   {
     label: "Card is ready",
     title: "Your digital card is ready",
-    body: "Your Digicardo card is live. Share your card link with customers, and open your dashboard any time to update it.",
+    body: "Your Tapwo card is live. Share your card link with customers, and open your dashboard any time to update it.",
   },
   {
     label: "Renewal reminder",

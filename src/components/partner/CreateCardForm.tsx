@@ -383,7 +383,7 @@ export function CreateCardForm({ panel }: { panel: "agent" | "franchise" }) {
                 className="w-full px-3 py-2 rounded-lg border border-border bg-card text-xs font-medium text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-[#5B3FE4] focus:border-[#5B3FE4]"
               />
               <FieldError field="username" />
-              <p className="text-xs text-muted-foreground mt-1">Profile URL: digicardo.app/{form.username || "username"}</p>
+              <p className="text-xs text-muted-foreground mt-1">Profile URL: tapwo.in/{form.username || "username"}</p>
             </div>
 
             <div className="sm:col-span-2">
@@ -409,7 +409,7 @@ export function CreateCardForm({ panel }: { panel: "agent" | "franchise" }) {
                 </button>
               </div>
               <FieldError field="password" />
-              <p className="text-xs text-muted-foreground mt-1">Customer uses this password to log in at digicardo.app/login.</p>
+              <p className="text-xs text-muted-foreground mt-1">Customer uses this password to log in at tapwo.in/login.</p>
             </div>
           </div>
         </div>

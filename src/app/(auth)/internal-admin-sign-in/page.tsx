@@ -10,7 +10,7 @@ import { SignInForm } from "@/components/auth/SignInForm";
 import { ApiClientError } from "@/lib/api/errors";
 
 const ADMIN_ASIDE = {
-  title: "Run Digicardo from one place.",
+  title: "Run Tapwo from one place.",
   text: "Approve access requests, manage accounts and plans, and look after your partner agents.",
   points: ["Access requests", "Accounts & plans", "Agents & payouts"],
 };
@@ -69,7 +69,7 @@ export default function AdminLoginPage() {
     <AuthLayout
       badge="Admin"
       title="Admin sign in"
-      subtitle="Sign in to the Digicardo admin console"
+      subtitle="Sign in to the Tapwo admin console"
       topLink={{ href: "/login", label: "Card owner sign in" }}
       aside={ADMIN_ASIDE}
     >

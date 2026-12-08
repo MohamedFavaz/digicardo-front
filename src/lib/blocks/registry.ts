@@ -190,7 +190,7 @@ export const BLOCK_DEFINITIONS: Record<BlockType, BlockMetadata> = {
     icon: HelpCircle,
     defaultConfig: {
       title: "Frequently Asked Questions",
-      items: [{ id: "faq-1", question: "What is Digicardo?", answer: "A modern multi-user profile platform." }],
+      items: [{ id: "faq-1", question: "What is Tapwo?", answer: "A modern multi-user profile platform." }],
     },
   },
   countdown: {

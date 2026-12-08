@@ -1,5 +1,5 @@
 /**
- * Custom Domain Types for Digicardo Phase 10
+ * Custom Domain Types for Tapwo Phase 10
  */
 
 export type DomainStatus =

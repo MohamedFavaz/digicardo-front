@@ -97,11 +97,11 @@ describe("save contact (.vcf)", () => {
     c.identity.name = "Aisha Rahman";
     c.identity.company = "Noor; Studio, Ltd";
     c.contact.phone = "+91 98450 12345";
-    const vcf = buildVCard(c, "https://digicardo.app/aisha");
+    const vcf = buildVCard(c, "https://tapwo.in/aisha");
     expect(vcf).toContain("FN:Aisha Rahman\r\nN:Rahman;Aisha;;;");
     expect(vcf).toContain("ORG:Noor\\; Studio\\, Ltd");
     expect(vcf).toContain("TEL;TYPE=CELL,VOICE:+919845012345");
     expect(vcf).not.toContain("EMAIL");
-    expect(vcf).toContain("URL;TYPE=CARD:https://digicardo.app/aisha");
+    expect(vcf).toContain("URL;TYPE=CARD:https://tapwo.in/aisha");
   });
 });

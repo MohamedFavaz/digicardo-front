@@ -2,7 +2,7 @@
 "use client";
 
 import * as React from "react";
-import { LogoMark } from "@/components/ui/DigicardoLogo";
+import { LogoMark } from "@/components/ui/TapwoLogo";
 import { Search, Share2, Twitter, AlertTriangle } from "lucide-react";
 import type { Profile } from "@/types/profile";
 import { cn } from "@/lib/utils";
@@ -32,7 +32,7 @@ export function SEOPreviewCard({
   const displayName = profile?.display_name || profile?.username || "Alex Rivers";
   const defaultBio = profile?.bio || "Digital creator & designer. Connect across all my socials.";
 
-  const effectiveTitle = seoTitle.trim() || `${displayName} (@${username}) — Digicardo`;
+  const effectiveTitle = seoTitle.trim() || `${displayName} (@${username}) — Tapwo`;
   const effectiveDescription = seoDescription.trim() || defaultBio;
   const effectiveOgTitle = ogTitle.trim() || effectiveTitle;
   const effectiveOgDesc = ogDescription.trim() || effectiveDescription;
@@ -42,7 +42,7 @@ export function SEOPreviewCard({
     ? `https://${profile.agent_domain}/${username}`
     : typeof window !== "undefined"
       ? `${window.location.origin}/${username}`
-      : `https://digicardo.app/${username}`;
+      : `https://tapwo.in/${username}`;
 
   return (
     <div className="rounded-2xl border border-border bg-card p-5 space-y-4 shadow-xs">
@@ -123,10 +123,10 @@ export function SEOPreviewCard({
               <LogoMark size={24} />
               <div className="space-y-0 leading-tight">
                 <span className="block text-xs font-semibold text-[#202124] dark:text-zinc-200">
-                  Digicardo
+                  Tapwo
                 </span>
                 <span className="block text-[11px] text-[#4d5156] dark:text-zinc-400 font-mono truncate max-w-[280px]">
-                  digicardo.app › {username}
+                  tapwo.in › {username}
                 </span>
               </div>
             </div>
@@ -163,7 +163,7 @@ export function SEOPreviewCard({
                     {displayName}
                   </span>
                   <span className="block text-[10px] font-mono text-muted-foreground">
-                    digicardo.app/{username}
+                    tapwo.in/{username}
                   </span>
                 </div>
               )}
@@ -172,7 +172,7 @@ export function SEOPreviewCard({
             {/* Social Card Content */}
             <div className="p-3.5 space-y-1 bg-muted/20">
               <span className="block text-[10px] uppercase font-mono font-bold text-muted-foreground tracking-wider">
-                DIGICARDO.APP
+                TAPWO.IN
               </span>
               <h4 className="text-xs sm:text-sm font-bold text-foreground line-clamp-1">
                 {effectiveOgTitle}
@@ -211,7 +211,7 @@ export function SEOPreviewCard({
 
               {/* Bottom-left domain badge pill */}
               <div className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-md text-white text-[10px] font-mono font-bold">
-                digicardo.app
+                tapwo.in
               </div>
             </div>
 

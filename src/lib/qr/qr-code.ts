@@ -99,7 +99,7 @@ export function generateQrSvg({
         <image href="${avatarUrl}" x="${innerX}" y="${innerY}" width="${innerSize}" height="${innerSize}" clip-path="url(#avatarClip)" preserveAspectRatio="xMidYMid slice" />
       `;
     } else {
-      // Digicardo Brand Logo Badge
+      // Tapwo Brand Logo Badge
       centerElement = `
         <rect x="${badgeX}" y="${badgeY}" width="${badgeSize}" height="${badgeSize}" rx="${badgeSize * 0.32}" fill="${bgColor}" stroke="${fgColor}" stroke-width="2" />
         <rect x="${badgeX + 2}" y="${badgeY + 2}" width="${badgeSize - 4}" height="${badgeSize - 4}" rx="${(badgeSize - 4) * 0.28}" fill="#ffffff" />

@@ -10,13 +10,13 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     display: "standalone",
     background_color: "#F6F6F3",
-    theme_color: "#5B3FE4",
+    theme_color: "#55029C",
     lang: "en-IN",
     categories: ["business", "productivity"],
     icons: [
       { src: "/logo.png", sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
-      { src: "/logo.svg", sizes: "any", type: "image/svg+xml" },
     ],
   };
 }

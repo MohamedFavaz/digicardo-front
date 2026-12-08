@@ -40,7 +40,7 @@ export function useShellProfile() {
     profile: data ?? null,
     isLoading,
     username,
-    /** e.g. "digicardo.in/aisha" — null until both host and username are known. */
+    /** e.g. "tapwo.in/aisha" — null until both host and username are known. */
     publicLinkLabel: username && host ? `${data?.agent_domain || host}/${username}` : null,
     publicUrl: username && host ? (data?.agent_domain ? `https://${data.agent_domain}/${username}` : `${window.location.protocol}//${host}/${username}`) : null,
     refresh: mutate,

@@ -1,5 +1,5 @@
 /**
- * Digicardo API Type Definitions
+ * Tapwo API Type Definitions
  * Matches authoritative Laravel API response envelopes
  */
 

@@ -23,7 +23,7 @@ export function AnalyticsEmptyState({ username = "demo" }: AnalyticsEmptyStatePr
   const { publicUrl: shellUrl } = useShellProfile();
   const publicUrl = shellUrl ?? (typeof window !== "undefined"
     ? `${window.location.origin}/${username}`
-    : `https://Digicardo.app/${username}`);
+    : `https://tapwo.in/${username}`);
 
   const handleCopy = async () => {
     try {
@@ -53,7 +53,7 @@ export function AnalyticsEmptyState({ username = "demo" }: AnalyticsEmptyStatePr
           Your story is just getting started 📈
         </h3>
         <p className="text-xs sm:text-sm text-muted-foreground font-medium leading-relaxed">
-          Share your Digicardo handle on your Instagram, TikTok, Twitter, or WhatsApp bio.
+          Share your Tapwo handle on your Instagram, TikTok, Twitter, or WhatsApp bio.
           Visitor telemetry and click interactions will populate here in real time.
         </p>
       </div>

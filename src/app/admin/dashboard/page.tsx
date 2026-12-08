@@ -147,7 +147,7 @@ export default function AdminDashboardPage() {
     <ConsolePage>
       <PageHeader
         title="Overview"
-        description="Here's what's happening on Digicardo today."
+        description="Here's what's happening on Tapwo today."
         actions={
           <>
             <ButtonLink href="/admin/access-requests" variant="secondary" icon={Inbox}>

@@ -1,18 +1,18 @@
 import { PublicProfile } from "@/types/profile";
 import { ResolvedMetadata } from "@/types/seo";
 
-const BASE_APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://Digicardo.app";
+const BASE_APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://tapwo.in";
 
 /**
  * Resolves complete production-ready metadata for a public profile
- * adhering strictly to the Digicardo 5-tier fallback strategy.
+ * adhering strictly to the Tapwo 5-tier fallback strategy.
  */
 export function resolveProfileMetadata(profile: PublicProfile): ResolvedMetadata {
   const username = profile.username;
   const displayName = profile.display_name?.trim() || null;
   const bio = profile.bio?.trim() || null;
-  // Cards on an agent's own domain are white-label: the agent's brand (or nothing) instead of Digicardo.
-  const brand = profile.agent_domain ? profile.agent_brand?.name?.trim() || null : "Digicardo";
+  // Cards on an agent's own domain are white-label: the agent's brand (or nothing) instead of Tapwo.
+  const brand = profile.agent_domain ? profile.agent_brand?.name?.trim() || null : "Tapwo";
   const suffix = brand ? ` — ${brand}` : "";
 
   // 1. Title Fallback: seo_title -> display_name -> username
@@ -44,7 +44,7 @@ export function resolveProfileMetadata(profile: PublicProfile): ResolvedMetadata
     profile.cover_url ||
     `${BASE_APP_URL}/api/og/${encodeURIComponent(username)}`;
 
-  // 6. Canonical Public URL: the owner's custom domain, else the agent's domain, else Digicardo.app/username
+  // 6. Canonical Public URL: the owner's custom domain, else the agent's domain, else tapwo.in/username
   const canonicalUrl = profile.primary_custom_domain
     ? `https://${profile.primary_custom_domain.replace(/\/+$/, "")}/`
     : profile.agent_domain

@@ -117,7 +117,7 @@ function HeroShowcaseDesktop() {
   const showOpacity = useTransform(p, [0.5, 0.62], [0, 1]);
 
   return (
-    <section ref={ref} className="relative h-[420vh]" aria-label="Digicardo">
+    <section ref={ref} className="relative h-[420vh]" aria-label="Tapwo">
       <div id="features" className="absolute top-[58%] h-px w-px" aria-hidden="true" />
       <div className="sticky top-0 h-screen overflow-hidden">
         {/* soft backdrop waves */}
@@ -244,7 +244,7 @@ export function HeroShowcase() {
 // ── Scene 2: sentence + stack → diagonal deal → grid inside the tab panel ─────────
 
 const STATEMENT =
-  "Whether you run a café, a clinic or a sales team, Digicardo puts your contact, services and payments in one card your customers keep.";
+  "Whether you run a café, a clinic or a sales team, Tapwo puts your contact, services and payments in one card your customers keep.";
 
 const TABS = {
   Business: [
@@ -315,7 +315,7 @@ function FeatureStoryDesktop() {
   const panelScale = useTransform(p, [0.7, 0.82], [0.94, 1]);
 
   return (
-    <section ref={ref} className="relative h-[480vh]" aria-label="What Digicardo does">
+    <section ref={ref} className="relative h-[480vh]" aria-label="What Tapwo does">
       <div className="sticky top-0 h-screen overflow-hidden">
         {/* Sentence */}
         <motion.div style={{ opacity: textOpacity, y: textY, top: h * 0.42 }} className="absolute inset-x-0 z-20 px-6" aria-hidden={phase > 0}>

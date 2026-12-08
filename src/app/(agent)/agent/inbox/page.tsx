@@ -7,7 +7,7 @@ import { NotificationFilterBar } from "@/components/notifications/NotificationFi
 import { NotificationItemCard } from "@/components/notifications/NotificationItemCard";
 import { useNotifications } from "@/lib/hooks/use-notifications";
 
-/** Agent inbox: messages from the Digicardo team and account notifications. */
+/** Agent inbox: messages from the Tapwo team and account notifications. */
 export default function AgentInboxPage() {
   const { notifications, pagination, unreadCount, isLoading, error, filterCategory, unreadOnly, setFilterCategory, setUnreadOnly, loadPage, markRead, markAllRead, remove } =
     useNotifications(20);
@@ -21,7 +21,7 @@ export default function AgentInboxPage() {
     <ConsolePage width="narrow">
       <PageHeader
         title="Inbox"
-        description="Messages from the Digicardo team and updates about your account."
+        description="Messages from the Tapwo team and updates about your account."
         actions={
           unreadCount > 0 ? (
             <button type="button" onClick={() => void markAllRead()} className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-input bg-card px-3 text-[13px] font-semibold hover:bg-muted">
@@ -44,7 +44,7 @@ export default function AgentInboxPage() {
         </div>
       ) : notifications.length === 0 ? (
         <div className="rounded-2xl border border-border bg-card">
-          <EmptyState icon={Bell} title={unreadOnly ? "Nothing unread" : "Your inbox is empty"} text="When the Digicardo team sends you a message, it appears here." />
+          <EmptyState icon={Bell} title={unreadOnly ? "Nothing unread" : "Your inbox is empty"} text="When the Tapwo team sends you a message, it appears here." />
         </div>
       ) : (
         <div className="space-y-2">

@@ -1,5 +1,5 @@
 import * as React from "react";
-import { LogoMark } from "@/components/ui/DigicardoLogo";
+import { LogoMark } from "@/components/ui/TapwoLogo";
 import Link from "next/link";
 import type { FontFamily } from "@/types/profile";
 import { GOOGLE_FONT_FAMILIES } from "./palette";
@@ -32,17 +32,17 @@ export function AgentBranding({ name, url }: { name: string; url: string }) {
   );
 }
 
-/** "Made with Digicardo" footer link. */
+/** "Made with Tapwo" footer link. */
 export function CardBranding() {
   return (
-    <div className="flex justify-center px-5 pb-6 pt-7" data-testid="digicardo-branding-badge">
+    <div className="flex justify-center px-5 pb-6 pt-7" data-testid="tapwo-branding-badge">
       <Link
         href="/"
         className="inline-flex items-center gap-1.5 text-[12px] text-[var(--c-ink3,#6B6B76)] transition-colors hover:text-[var(--c-ink,#18181B)]"
       >
         Made with
         <LogoMark size={14} />
-        <span className="font-semibold text-[var(--c-ink,#18181B)]">Digicardo</span>
+        <span className="font-semibold text-[var(--c-ink,#18181B)]">Tapwo</span>
       </Link>
     </div>
   );

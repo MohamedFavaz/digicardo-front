@@ -1,5 +1,5 @@
 /**
- * TypeScript Type Definitions for Digicardo Analytics & Event Tracking Engine
+ * TypeScript Type Definitions for Tapwo Analytics & Event Tracking Engine
  */
 
 export type AnalyticsEventType =

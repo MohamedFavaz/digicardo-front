@@ -52,6 +52,6 @@ export function cardPublicUrl(profile: Pick<PublicProfile, "username" | "primary
   if (profile.primary_custom_domain) return `https://${profile.primary_custom_domain}/`;
   // Cards made by an agent with a live domain: https://{agent-domain}/{username}.
   if (profile.agent_domain) return `https://${profile.agent_domain}/${profile.username}`;
-  const base = (origin || process.env.NEXT_PUBLIC_APP_URL || "https://digicardo.app").replace(/\/+$/, "");
+  const base = (origin || process.env.NEXT_PUBLIC_APP_URL || "https://tapwo.in").replace(/\/+$/, "");
   return `${base}/${profile.username}`;
 }

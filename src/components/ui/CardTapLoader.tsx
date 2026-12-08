@@ -2,7 +2,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Digital visiting card loader: a Digicardo NFC card glides to a phone and taps it, contactless
+ * Digital visiting card loader: a Tapwo NFC card glides to a phone and taps it, contactless
  * waves ripple out, and the phone fills in with a contact card (cover, photo, name, buttons and a
  * "Saved" tick). Then the card slides back and the loop repeats (3.6 s).
  *

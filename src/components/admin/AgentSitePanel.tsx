@@ -27,7 +27,7 @@ function CopyValue({ value }: { value: string }) {
 
 /**
  * Admin: an agent's own domain (cards at https://{domain}/{username}, landing page at the root)
- * and their landing page. Without a domain, everything stays on the main Digicardo domain.
+ * and their landing page. Without a domain, everything stays on the main Tapwo domain.
  */
 export function AgentSitePanel({ agentId }: { agentId: string }) {
   const [data, setData] = React.useState<AdminAgentSite | null>(null);
@@ -196,7 +196,7 @@ export function AgentSitePanel({ agentId }: { agentId: string }) {
                     type="button"
                     disabled={busy !== null}
                     onClick={() => {
-                      if (confirm(`Make ${site.domain} live now without a DNS check? Only do this if the domain already points to Digicardo — otherwise their card links will break.`)) {
+                      if (confirm(`Make ${site.domain} live now without a DNS check? Only do this if the domain already points to Tapwo — otherwise their card links will break.`)) {
                         void run("activate", () => adminAgentSiteApi.activate(agentId));
                       }
                     }}

@@ -1,4 +1,4 @@
-// Notification types for Phase 14 — Digicardo Notifications & Communication System
+// Notification types for Phase 14 — Tapwo Notifications & Communication System
 
 export type NotificationCategory =
   | 'system'

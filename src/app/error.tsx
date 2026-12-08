@@ -11,7 +11,7 @@ export default function GlobalError({
 }) {
   useEffect(() => {
     // Log unexpected errors safely with timestamp and digest
-    console.error("[Digicardo Global Error]", {
+    console.error("[Tapwo Global Error]", {
       message: error.message,
       digest: error.digest,
       stack: error.stack,

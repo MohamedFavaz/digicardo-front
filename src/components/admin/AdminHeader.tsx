@@ -62,7 +62,7 @@ const ADMIN_NAV_LINKS = [
 
 export function AdminHeader({
   title = "Admin Overview",
-  subtitle = "Monitor your Digicardo platform and manage important activity.",
+  subtitle = "Monitor your Tapwo platform and manage important activity.",
   badgeText = "PLATFORM CONTROL PLANE",
   children,
 }: AdminHeaderProps) {

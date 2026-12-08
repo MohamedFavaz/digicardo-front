@@ -38,7 +38,7 @@ export async function GET(
     const displayName = profile.display_name || `@${profile.username}`;
     const bio = profile.bio
       ? profile.bio.slice(0, 140) + (profile.bio.length > 140 ? "..." : "")
-      : "Explore links, contact info, and smart profile on Digicardo.";
+      : "Explore links, contact info, and smart profile on Tapwo.";
 
     return new ImageResponse(
       (
@@ -147,7 +147,7 @@ export async function GET(
               {bio}
             </div>
 
-            {/* Digicardo Logo Badge */}
+            {/* Tapwo Logo Badge */}
             <div
               style={{
                 display: "flex",
@@ -164,7 +164,7 @@ export async function GET(
                 textTransform: "uppercase",
               }}
             >
-              ◈ Digicardo
+              ◈ Tapwo
             </div>
           </div>
         </div>

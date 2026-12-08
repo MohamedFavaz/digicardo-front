@@ -10,8 +10,8 @@ const data: CardData = {
   jobTitle: "Interior Designer",
   initials: "AR",
   logoUrl: null,
-  url: "https://digicardo.app/aisha",
-  urlLabel: "digicardo.app/aisha",
+  url: "https://tapwo.in/aisha",
+  urlLabel: "tapwo.in/aisha",
   phone: "+91 98450 12345",
   email: "hi@noor.in",
   website: "noor.in",
@@ -32,7 +32,7 @@ describe("NFC card scene", () => {
     const back = buildScene("back", DEFAULT_DESIGN, data, measure);
     const qr = back.find((s) => s.t === "qr");
     expect(qr && qr.t === "qr" && qr.matrix.length).toBeGreaterThan(20);
-    expect(texts(back).map((t) => t.text)).toEqual(expect.arrayContaining(["digicardo.app/aisha", "+91 98450 12345", "hi@noor.in", "noor.in"]));
+    expect(texts(back).map((t) => t.text)).toEqual(expect.arrayContaining(["tapwo.in/aisha", "+91 98450 12345", "hi@noor.in", "noor.in"]));
   });
 
   it("respects the show options", () => {

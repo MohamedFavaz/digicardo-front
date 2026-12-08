@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { Check, ChevronDown, MessageCircle, Phone } from "lucide-react";
-import { DigicardoLogo } from "@/components/ui/DigicardoLogo";
+import { TapwoLogo } from "@/components/ui/TapwoLogo";
 import { cn } from "@/lib/utils";
 import { Reveal } from "./shared";
 import { C, ClaimForm, Pill, display } from "./Top";
@@ -72,7 +72,7 @@ export function PricingSection() {
 
 const FAQS = [
   {
-    q: "How does Digicardo work?",
+    q: "How does Tapwo work?",
     a: "You get a digital business card with its own link and QR code. When someone opens it — from the link, the QR code or an NFC card — they can save your contact, call or WhatsApp you, see your services and pay you.",
   },
   { q: "Do my customers need an app?", a: "No. Your card opens in the web browser on any phone, tablet or computer." },
@@ -128,7 +128,7 @@ export function FaqSection() {
 
 // ── Contact (lime) ─────────────────────────────────────────────────────────────────
 
-const WA_TEXT = encodeURIComponent("Hi Digicardo, I'd like to know more about the digital business card.");
+const WA_TEXT = encodeURIComponent("Hi Tapwo, I'd like to know more about the digital business card.");
 const CONTACTS = [
   { label: "Support & custom cards", text: "Card setup, NFC card orders and help.", tel: "+918593048536", wa: "918593048536", display: "+91 85930 48536" },
   { label: "Sales & enquiries", text: "Plans, team and bulk orders.", tel: "+919526390381", wa: "919526390381", display: "+91 95263 90381" },
@@ -197,7 +197,7 @@ export function FinalSection() {
       <footer className="relative mx-auto mt-24 max-w-[1240px] rounded-[36px] bg-white p-8 sm:p-12">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div>
-            <DigicardoLogo size="md" />
+            <TapwoLogo size="md" />
             <p className="mt-4 max-w-xs text-[15px] leading-6 text-[#5B5670]">Digital business cards and NFC cards for people who meet customers.</p>
           </div>
           {[
@@ -241,7 +241,7 @@ export function FinalSection() {
             </Link>
           </div>
           <span suppressHydrationWarning className="text-sm text-[#8C879C]">
-            © {new Date().getFullYear()} Digicardo. All rights reserved.
+            © {new Date().getFullYear()} Tapwo. All rights reserved.
           </span>
         </div>
       </footer>

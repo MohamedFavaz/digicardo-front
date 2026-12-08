@@ -180,7 +180,7 @@ export function DomainCard({
             <DomainDnsInstructions
               dnsRecordType={domain.verification_instructions?.record_type || "TXT"}
               dnsRecordName={domain.verification_instructions?.host || "@"}
-              dnsRecordValue={domain.verification_instructions?.value || `Digicardo-verify=${domain.id}`}
+              dnsRecordValue={domain.verification_instructions?.value || `tapwo-verify=${domain.id}`}
             />
           </div>
         )}

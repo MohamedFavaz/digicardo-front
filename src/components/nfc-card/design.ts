@@ -10,7 +10,7 @@ export const BLEED = 3;
 
 export type FrontLayout = "signature" | "classic" | "centered" | "minimal";
 
-/** Front templates in picker order (Signature = the card on the Digicardo landing page). */
+/** Front templates in picker order (Signature = the card on the Tapwo landing page). */
 export const FRONT_LAYOUTS: { id: FrontLayout; name: string; hint: string }[] = [
   { id: "signature", name: "Signature", hint: "Chip, tap button" },
   { id: "classic", name: "Classic", hint: "Logo and name" },
@@ -30,7 +30,7 @@ export interface CardTheme {
 }
 
 export const THEMES: CardTheme[] = [
-  { id: "digicardo", name: "Digicardo", bg: "#1C1245", bg2: "#5B3FE4", fg: "#FFFFFF", accent: "#DAF56B" },
+  { id: "digicardo", name: "Tapwo", bg: "#0A0A0A", bg2: "#55029C", fg: "#FFFFFF", accent: "#B084FF" },
   { id: "midnight", name: "Midnight", bg: "#0E0B1F", bg2: "#241A55", fg: "#FFFFFF", accent: "#B9A8FF" },
   { id: "violet", name: "Violet", bg: "#4B2FD8", bg2: "#8B5CF6", fg: "#FFFFFF", accent: "#DAF56B" },
   { id: "carbon", name: "Carbon", bg: "#141416", bg2: "#3F3F46", fg: "#FFFFFF", accent: "#D4D4D8" },

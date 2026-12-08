@@ -49,7 +49,7 @@ export default function FranchiseAccountPage() {
           <div className="flex justify-between py-2.5"><dt className="text-muted-foreground">Email</dt><dd className="font-medium">{me.user.email}</dd></div>
           <div className="flex justify-between py-2.5"><dt className="text-muted-foreground">Mobile</dt><dd className="font-medium">{me.user.mobile || "—"}</dd></div>
         </dl>
-        <p className="px-5 pb-4 text-xs text-muted-foreground">{me.is_owner ? "To change these, contact the Digicardo administrator." : "To change these, ask your franchise owner."}</p>
+        <p className="px-5 pb-4 text-xs text-muted-foreground">{me.is_owner ? "To change these, contact the Tapwo administrator." : "To change these, ask your franchise owner."}</p>
       </Panel>
       <Panel title="Change password">
         <form onSubmit={submit} className="space-y-4 p-5">

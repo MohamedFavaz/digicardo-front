@@ -148,7 +148,7 @@ describe("Phase 8 Advanced Block Components", () => {
           config: {
             title: "Frequently Asked Questions",
             items: [
-              { id: "q1", question: "What is Digicardo?", answer: "A profile platform." },
+              { id: "q1", question: "What is Tapwo?", answer: "A profile platform." },
             ],
           },
         }}
@@ -156,7 +156,7 @@ describe("Phase 8 Advanced Block Components", () => {
     );
 
     expect(html).toContain("Frequently Asked Questions");
-    expect(html).toContain("What is Digicardo?");
+    expect(html).toContain("What is Tapwo?");
   });
 
   it("renders GalleryBlock with image grid", () => {

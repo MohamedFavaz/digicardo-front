@@ -26,8 +26,8 @@ describe("domainsApi Client", () => {
         verification_method: "txt_record" as const,
         verification_instructions: {
           record_type: "TXT" as const,
-          host: "_Digicardo-verify.alexrivers.com",
-          value: "Digicardo-verification=abc123token",
+          host: "_tapwo-verify.alexrivers.com",
+          value: "tapwo-verification=abc123token",
         },
         is_primary: true,
         ssl_status: "active" as const,
@@ -58,8 +58,8 @@ describe("domainsApi Client", () => {
       verification_method: "txt_record",
       verification_instructions: {
         record_type: "TXT",
-        host: "_Digicardo-verify.mybrand.io",
-        value: "Digicardo-verification=test",
+        host: "_tapwo-verify.mybrand.io",
+        value: "tapwo-verification=test",
       },
       is_primary: false,
       ssl_status: "pending",
@@ -86,8 +86,8 @@ describe("domainsApi Client", () => {
       verification_method: "txt_record",
       verification_instructions: {
         record_type: "TXT",
-        host: "_Digicardo-verify.mybrand.io",
-        value: "Digicardo-verification=test",
+        host: "_tapwo-verify.mybrand.io",
+        value: "tapwo-verification=test",
       },
       is_primary: false,
       ssl_status: "pending",

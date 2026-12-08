@@ -1,5 +1,5 @@
 /**
- * Block Type Definitions for Digicardo Content Block Engine (18 Block Types)
+ * Block Type Definitions for Tapwo Content Block Engine (18 Block Types)
  */
 
 export type BlockType =

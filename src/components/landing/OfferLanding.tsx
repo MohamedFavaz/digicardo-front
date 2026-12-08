@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { Check, ChevronDown, Link2, MapPin, MessageCircle, Pencil, Phone, Play, QrCode, Share2, Smartphone, Volume2, VolumeX } from "lucide-react";
-import { DigicardoLogo } from "@/components/ui/DigicardoLogo";
+import { TapwoLogo } from "@/components/ui/TapwoLogo";
 import { trackMeta } from "@/components/analytics/MetaPixel";
 import { cn } from "@/lib/utils";
 
@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
  */
 
 const WA_NUMBER = "918593048536";
-const WA_TEXT = encodeURIComponent("Hi Digicardo 👋 എനിക്ക് ₹799 ഡിജിറ്റൽ വിസിറ്റിംഗ് കാർഡ് വേണം.");
+const WA_TEXT = encodeURIComponent("Hi Tapwo 👋 എനിക്ക് ₹799 ഡിജിറ്റൽ വിസിറ്റിംഗ് കാർഡ് വേണം.");
 const WA_URL = `https://wa.me/${WA_NUMBER}?text=${WA_TEXT}`;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -163,8 +163,8 @@ export function OfferLanding() {
     <div lang="ml" className="min-h-screen overflow-x-clip bg-[#0E0B1F] font-sans text-white antialiased">
       {/* top bar */}
       <header className="mx-auto flex max-w-[1100px] items-center justify-between px-5 pt-5">
-        <Link href="/" aria-label="Digicardo home">
-          <DigicardoLogo size="md" wordmarkClassName="text-white" />
+        <Link href="/" aria-label="Tapwo home">
+          <TapwoLogo size="md" wordmarkClassName="text-white" />
         </Link>
         <a href={WA_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackMeta("Contact", { placement: "header" })} className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white/10 px-4 text-[14px] font-semibold ring-1 ring-white/15">
           <WhatsAppGlyph className="h-4 w-4 text-[#25D366]" /> ചാറ്റ്
@@ -231,7 +231,7 @@ export function OfferLanding() {
           {TEMPLATES.map((t, i) => (
             <Reveal key={t} delay={i * 0.08} className="shrink-0 snap-center">
               <div className="w-[180px] overflow-hidden rounded-[28px] border-[5px] border-[#121018] bg-white shadow-[0_30px_50px_-30px_rgba(18,16,24,.6)] sm:w-[200px]">
-                <Image src={`/landing/${t}.webp`} alt="Digicardo card template" width={780} height={1688} sizes="200px" className="h-[340px] w-full object-cover object-top sm:h-[380px]" />
+                <Image src={`/landing/${t}.webp`} alt="Tapwo card template" width={780} height={1688} sizes="200px" className="h-[340px] w-full object-cover object-top sm:h-[380px]" />
               </div>
             </Reveal>
           ))}

@@ -115,7 +115,7 @@ function CreateCard() {
     d.setMonth(d.getMonth() + plan.months);
     return fmtDate(d);
   }, [plan]);
-  const host = typeof window !== "undefined" ? window.location.host : "digicardo.app";
+  const host = typeof window !== "undefined" ? window.location.host : "tapwo.in";
 
   function set(k: keyof typeof form, v: string) {
     setForm((f) => ({ ...f, [k]: v }));

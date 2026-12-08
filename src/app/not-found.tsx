@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LogoMark } from "@/components/ui/DigicardoLogo";
+import { LogoMark } from "@/components/ui/TapwoLogo";
 import { ArrowRight, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
