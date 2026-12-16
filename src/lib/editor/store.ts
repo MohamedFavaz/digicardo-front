@@ -50,8 +50,15 @@ export interface CardEditorState extends Snapshot {
   lastEditAt: number;
   openSection: string | null;
   focusField: string | null;
+  /** "Made with Tapwo" set by an admin / franchise owner (see EditorData.branding). */
+  branding: {
+    hide: boolean;
+    canManage: boolean;
+    partner: NonNullable<NonNullable<EditorData["branding"]>["partner"]> | null;
+  };
 
   load: (data: EditorData) => void;
+  setBrandingHidden: (hide: boolean) => void;
   setPart: <K extends ContentPart>(part: K, value: CardContent[K], editKey?: string) => void;
   setTheme: (patch: Partial<ThemeTokens>, editKey?: string) => void;
   setTemplate: (templateId: string) => void;
@@ -114,14 +121,21 @@ export const useCardEditor = create<CardEditorState>((set, get) => {
     future: [],
     lastEditKey: null,
     lastEditAt: 0,
-    openSection: "identity",
+    openSection: null,
     focusField: null,
+    branding: { hide: false, canManage: false, partner: null },
+
+    setBrandingHidden: (hide) => set((s) => ({ branding: { ...s.branding, hide } })),
 
     load: (data) => {
       const current = get();
       // Never let a late (re)load replace edits that haven't been saved yet.
       if (current.loaded && current.profile?.id === data.profile.id && (current.dirtyParts.length > 0 || current.themeDirty || current.status === "saving")) {
-        set({ version: Math.max(current.version, data.version), blocks: data.blocks });
+        set({
+          version: Math.max(current.version, data.version),
+          blocks: data.blocks,
+          branding: { hide: Boolean(data.branding?.hide), canManage: Boolean(data.branding?.can_manage), partner: data.branding?.partner ?? null },
+        });
         return;
       }
       const manifest = getManifest(data.template_id);
@@ -135,6 +149,7 @@ export const useCardEditor = create<CardEditorState>((set, get) => {
         blocks: data.blocks,
         liftedBlockIds: lifted,
         contentStored: data.content_stored,
+        branding: { hide: Boolean(data.branding?.hide), canManage: Boolean(data.branding?.can_manage), partner: data.branding?.partner ?? null },
         version: data.version,
         content: normalizeCardContent(data.content),
         theme,

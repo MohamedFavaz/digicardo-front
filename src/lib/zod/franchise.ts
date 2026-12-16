@@ -47,19 +47,31 @@ export const staffPaymentSchema = z.object({
 /** Franchise card = agent card + optional amount collected from the customer. */
 export const createFranchiseCardSchema = createAgentCardSchema.extend({
   sale_amount: z.coerce.number().min(0, "Cannot be negative").max(1000000).optional(),
+  /** One of the franchise's own plans: its price and validity. */
+  franchise_plan_id: z.string().length(26).optional(),
   /** Owner only: who took the order (owner or staff id). */
   taken_by_id: z.string().length(26).optional(),
+  /** Owner only: show "Made with Tapwo" on the card. */
+  show_branding: z.boolean().optional(),
 });
 
 /** Admin creates a franchise (same limits/pricing fields as an agent). */
-export const createFranchiseSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters").max(100),
-  email: z.string().email("Valid email is required"),
-  mobile: z.string().min(10).max(20).optional().or(z.literal("")),
-  password: z.string().min(8, "Password must be at least 8 characters"),
-  card_limit: z.coerce.number().int().min(1, "Must allow at least 1 card").max(100000),
-  card_price: z.coerce.number().min(0).optional(),
-  /** One-time franchise fee; when set the franchise pays ₹0 per card. */
-  franchise_fee: z.coerce.number().min(0, "Cannot be negative").optional(),
-});
+export const createFranchiseSchema = z
+  .object({
+    name: z.string().min(2, "Name must be at least 2 characters").max(100),
+    email: z.string().email("Valid email is required"),
+    mobile: z.string().min(10).max(20).optional().or(z.literal("")),
+    password: z.string().min(8, "Password must be at least 8 characters"),
+    /** Not needed with a package: the package gives the credits. */
+    card_limit: z.coerce.number().int().min(0).max(100000).optional(),
+    card_price: z.coerce.number().min(0).optional(),
+    /** One-time franchise fee; when set the franchise pays ₹0 per card. */
+    franchise_fee: z.coerce.number().min(0, "Cannot be negative").optional(),
+    /** Sell this package at once: bills it and adds its card credits. */
+    franchise_package_id: z.string().length(26).optional(),
+  })
+  .refine((v) => !!v.franchise_package_id || (v.card_limit ?? 0) >= 1, {
+    message: "Must allow at least 1 card",
+    path: ["card_limit"],
+  });
 export type CreateFranchiseInput = z.infer<typeof createFranchiseSchema>;

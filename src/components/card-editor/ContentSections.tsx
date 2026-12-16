@@ -1,14 +1,13 @@
 "use client";
 
 import * as React from "react";
-import { FileUp, Loader2 } from "lucide-react";
+import { ArrowDown, ArrowUp, FileUp, Loader2, Plus, Trash2 } from "lucide-react";
 import { mediaApi } from "@/lib/api/media";
 import { useCardEditor } from "@/lib/editor/store";
 import { detectSocialPlatform } from "@/lib/content/legacy";
 import {
   CONTENT_LIMITS,
   IFSC_REGEX,
-  SOCIAL_PLATFORMS,
   UPI_REGEX,
   type CardContent,
   type CardDocument,
@@ -18,7 +17,10 @@ import {
   type CardSocialLink,
   type SocialPlatform,
 } from "@/lib/zod/content";
-import { SOCIAL_LABELS } from "@/templates/shared/SocialIcon";
+import { SOCIAL_LABELS, SocialIcon } from "@/templates/shared/SocialIcon";
+import { LeaveAttemptContext } from "./SectionDialog";
+import { AppPicker } from "./AppPicker";
+import { StaffBranding } from "./StaffBranding";
 import { Field, ImageField, ImageListField, ListEditor, PhoneField, TextAreaField, TextField, ToggleRow, UrlField, inputClass, newId } from "./fields";
 
 /** Small helper: the current value of a part plus a setter that records undo + autosave. */
@@ -113,39 +115,144 @@ export function ContactForm() {
 
 // ── Social links ───────────────────────────────────────────────────────────────────
 
+const SOCIAL_PLACEHOLDERS: Partial<Record<SocialPlatform, string>> = {
+  instagram: "instagram.com/yourname",
+  facebook: "facebook.com/yourpage",
+  linkedin: "linkedin.com/in/yourname",
+  x: "x.com/yourname",
+  youtube: "youtube.com/@yourchannel",
+  tiktok: "tiktok.com/@yourname",
+  whatsapp: "wa.me/919876543210",
+  whatsapp_channel: "whatsapp.com/channel/…",
+  telegram: "t.me/yourname",
+  threads: "threads.net/@yourname",
+  google_business: "g.page/r/… (your review link)",
+  website: "yourwebsite.com",
+};
+
+/** One-tap buttons for the apps most people add. */
+const QUICK_SOCIALS: SocialPlatform[] = ["instagram", "facebook", "linkedin", "youtube", "x", "threads", "google_business"];
+
 export function SocialsForm() {
   const [socials, set] = usePart("socials");
+  const [focusId, setFocusId] = React.useState<string | null>(null);
+  const leaveAttempt = React.useContext(LeaveAttemptContext);
+
+  // Tried to leave with an empty link: take the user to the first one.
+  React.useEffect(() => {
+    if (!leaveAttempt) return;
+    const blank = socials.find((s) => !s.url.trim());
+    if (blank) setFocusId(blank.id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only on a new attempt
+  }, [leaveAttempt]);
+
+  // Put the cursor in the link box of a link that was just added.
+  React.useEffect(() => {
+    if (!focusId) return;
+    const input = document.getElementById(`f-social-${focusId}`);
+    input?.scrollIntoView({ block: "center", behavior: "smooth" });
+    input?.focus({ preventScroll: true });
+    setFocusId(null);
+  }, [focusId]);
+
+  const update = (index: number, patch: Partial<CardSocialLink>) => set(socials.map((s, i) => (i === index ? { ...s, ...patch } : s)), "list");
+  const remove = (index: number) => set(socials.filter((_, i) => i !== index), "list");
+  const move = (index: number, delta: number) => {
+    const next = [...socials];
+    const [item] = next.splice(index, 1);
+    next.splice(index + delta, 0, item);
+    set(next, "list");
+  };
+  const add = (platform: SocialPlatform) => {
+    const item: CardSocialLink = { id: newId("s"), platform, url: "" };
+    set([...socials, item], "list");
+    setFocusId(item.id);
+  };
+
+  const full = socials.length >= CONTENT_LIMITS.socials;
+  const used = new Set(socials.map((s) => s.platform));
+  const quick = QUICK_SOCIALS.filter((p) => !used.has(p));
+
   return (
-    <ListEditor<CardSocialLink>
-      items={socials}
-      onChange={(items) => set(items, "list")}
-      max={CONTENT_LIMITS.socials}
-      addLabel="Add a social link"
-      emptyText="No social links yet. Paste a profile link — we'll recognise the app."
-      newItem={() => ({ id: newId("s"), platform: "instagram", url: "" })}
-      itemTitle={(item) => `${SOCIAL_LABELS[item.platform]}${item.url ? ` · ${item.url.replace(/^https?:\/\/(www\.)?/, "")}` : ""}`}
-      renderItem={(item, update) => (
-        <>
-          <UrlField
-            id={`f-social-${item.id}`}
-            label="Profile link"
-            value={item.url}
-            placeholder="instagram.com/yourname"
-            onChange={(url) => {
-              const detected = detectSocialPlatform("", url.includes("://") ? url : `https://${url}`);
-              update({ url, ...(detected !== "other" && detected !== "website" ? { platform: detected } : {}) });
-            }}
-          />
-          <Field id={`f-platform-${item.id}`} label="App">
-            <select id={`f-platform-${item.id}`} value={item.platform} onChange={(e) => update({ platform: e.target.value as SocialPlatform })} className={`${inputClass} h-11 sm:h-10`}>
-              {SOCIAL_PLATFORMS.map((p) => (
-                <option key={p} value={p}>{SOCIAL_LABELS[p]}</option>
-              ))}
-            </select>
-          </Field>
-        </>
+    <div className="space-y-5">
+      {socials.length === 0 ? (
+        <p className="rounded-xl border border-dashed border-input px-4 py-4 text-center text-[13px] text-muted-foreground">
+          No social links yet. Choose an app below, then paste your profile link.
+        </p>
+      ) : (
+        <ol className="space-y-3">
+          {socials.map((item, index) => {
+            const label = SOCIAL_LABELS[item.platform];
+            return (
+              <li key={item.id} className="rounded-xl border border-border bg-background/40 p-3 sm:p-4">
+                {/* Step 1: the app */}
+                <div className="flex items-center gap-2">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-foreground">
+                    <SocialIcon platform={item.platform} className="h-5 w-5" />
+                  </span>
+                  <label htmlFor={`f-platform-${item.id}`} className="sr-only">App</label>
+                  <AppPicker id={`f-platform-${item.id}`} value={item.platform} onChange={(platform) => update(index, { platform })} />
+                  <span className="flex shrink-0 items-center">
+                    <button type="button" aria-label={`Move ${label} up`} disabled={index === 0} onClick={() => move(index, -1)} className="inline-flex h-9 w-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted disabled:opacity-30">
+                      <ArrowUp className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                    <button type="button" aria-label={`Move ${label} down`} disabled={index === socials.length - 1} onClick={() => move(index, 1)} className="inline-flex h-9 w-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted disabled:opacity-30">
+                      <ArrowDown className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                    <button type="button" aria-label={`Remove ${label}`} onClick={() => remove(index)} className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-[#FDECEC] hover:text-destructive">
+                      <Trash2 className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </span>
+                </div>
+
+                {/* Step 2: the link */}
+                <div className="mt-3">
+                  <UrlField
+                    id={`f-social-${item.id}`}
+                    label={item.platform === "other" ? "Link" : `Your ${label} link`}
+                    value={item.url}
+                    placeholder={SOCIAL_PLACEHOLDERS[item.platform] ?? "https://…"}
+                    requiredMessage={item.platform === "other" ? "Add the link, or remove this row." : `Add your ${label} link, or remove this row.`}
+                    showErrors={leaveAttempt > 0}
+                    onChange={(url) => {
+                      const detected = detectSocialPlatform("", url.includes("://") ? url : `https://${url}`);
+                      update(index, { url, ...(detected !== "other" && detected !== "website" ? { platform: detected } : {}) });
+                    }}
+                  />
+                </div>
+              </li>
+            );
+          })}
+        </ol>
       )}
-    />
+
+      {!full && (
+        <div className="space-y-2.5 border-t border-border pt-4">
+          <p className="text-[13px] font-semibold text-foreground">{socials.length ? "Add another" : "Add a social link"}</p>
+          <div className="flex flex-wrap gap-2">
+            {quick.map((p) => (
+              <button
+                key={p}
+                type="button"
+                onClick={() => add(p)}
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-input bg-card px-3 text-[13px] font-semibold text-foreground hover:border-[#18181B] hover:bg-muted"
+              >
+                <SocialIcon platform={p} className="h-4 w-4" />
+                {SOCIAL_LABELS[p]}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => add("other")}
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-dashed border-input bg-card px-3 text-[13px] font-semibold text-muted-foreground hover:border-[#18181B] hover:text-foreground"
+            >
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              Other app
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -387,6 +494,8 @@ export function ActionsForm() {
       <div className="border-t border-border pt-4">
         <UrlField id="f-review" label="Review link" optional value={actions.review_url} onChange={(v) => patch({ review_url: v }, "review")} hint="Your Google review link. Adds a “Leave a review” prompt." placeholder="g.page/r/…/review" />
       </div>
+      {/* Admin / franchise owner only, while managing this card. */}
+      <StaffBranding className="border-t border-border pt-4" />
     </div>
   );
 }

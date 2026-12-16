@@ -8,7 +8,7 @@ import { MobileTopHeader, MobileBottomNav } from "./MobileNav";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/lib/hooks/use-auth";
 import { stopImpersonationAndLeave } from "@/lib/auth/switch-account";
-import { ShieldCheck, ArrowLeft, Loader2 } from "lucide-react";
+import { ImpersonationBar } from "./ImpersonationBar";
 
 export interface AppShellProps {
   children: React.ReactNode;
@@ -64,34 +64,14 @@ export function AppShell({ children, className }: AppShellProps) {
         <div className="sticky top-0 z-30 flex w-full flex-col md:static">
           {/* Shown while an admin or agent is editing a customer's card */}
           {isImpersonating && (
-            <div
-              className="flex w-full items-center justify-between gap-3 bg-foreground px-4 py-2 text-white sm:px-6 lg:px-8"
-              role="status"
-              suppressHydrationWarning
-            >
-              <div className="flex min-w-0 items-center gap-2.5 text-sm">
-                <ShieldCheck className="h-4 w-4 shrink-0 text-[#C4B5FD]" aria-hidden="true" />
-                <span className="shrink-0 font-semibold">{isFranchiseMode ? "Franchise mode" : isAgentMode ? "Agent mode" : "Admin mode"}</span>
-                <span className="hidden text-white/70 sm:inline">·</span>
-                <span className="truncate text-white/80">
-                  {isAgentMode ? "Editing the card for " : "Managing "}
-                  <span className="font-semibold text-white">{user?.name || "this customer"}</span>
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={handleStopImpersonation}
-                disabled={isExiting}
-                className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-white px-3 text-sm font-semibold text-foreground transition-colors hover:bg-white/90 disabled:opacity-60"
-              >
-                {isExiting ? (
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                ) : (
-                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                )}
-                {isExiting ? "Returning…" : isFranchiseMode ? "Back to franchise panel" : isAgentMode ? "Back to agent panel" : "Back to admin"}
-              </button>
-            </div>
+            <ImpersonationBar
+              mode={isFranchiseMode ? "Franchise mode" : isAgentMode ? "Agent mode" : "Admin mode"}
+              name={user?.name || "this customer"}
+              prefix={isAgentMode ? "Editing the card for " : "Managing "}
+              exitLabel={isFranchiseMode ? "Back to franchise panel" : isAgentMode ? "Back to agent panel" : "Back to admin"}
+              exiting={isExiting}
+              onExit={handleStopImpersonation}
+            />
           )}
 
           <TopBar className="hidden md:flex" />

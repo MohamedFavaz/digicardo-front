@@ -132,9 +132,23 @@ export function normalizeUrl(value: string): string {
   return v;
 }
 
-export function UrlField(props: Omit<TextFieldProps, "type" | "error" | "onBlur">) {
+export function UrlField({
+  requiredMessage,
+  showErrors,
+  ...props
+}: Omit<TextFieldProps, "type" | "error" | "onBlur"> & {
+  /** Set to make the link required: shown when it is left empty. */
+  requiredMessage?: string;
+  /** Show errors now, e.g. after the user tried to leave the form, even if the field was never touched. */
+  showErrors?: boolean;
+}) {
   const [touched, setTouched] = React.useState(false);
-  const error = touched ? fieldError(webUrlSchema, props.value) : null;
+  const error =
+    touched || showErrors
+      ? requiredMessage && !props.value.trim()
+        ? requiredMessage
+        : fieldError(webUrlSchema, props.value)
+      : null;
   return (
     <TextField
       {...props}

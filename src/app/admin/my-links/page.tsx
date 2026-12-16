@@ -18,8 +18,10 @@ import {
   ArrowRight,
   MoreVertical,
   Repeat2,
+  IndianRupee,
 } from "lucide-react";
 import { ConvertCardModal, ConvertCardTarget } from "@/components/admin/ConvertCardModal";
+import { EditAdminDirectCardModal, EditAdminDirectCardMode, EditAdminDirectCardTarget } from "@/components/admin/EditAdminDirectCardModal";
 import { DeleteUserModal, DeleteUserTarget } from "@/components/admin/DeleteUserModal";
 import { adminImpersonate } from "@/lib/admin/impersonate";
 import { ChangeUsernameDialog } from "@/components/shared/ChangeUsernameDialog";
@@ -98,6 +100,7 @@ export default function MyLinksPage() {
   // Screen position of the open row menu: fixed so the table's scroll box can't clip it.
   const [menuPos, setMenuPos] = useState<{ top?: number; bottom?: number; right: number } | null>(null);
   const [converting, setConverting] = useState<ConvertCardTarget | null>(null);
+  const [editing, setEditing] = useState<{ card: EditAdminDirectCardTarget; mode: EditAdminDirectCardMode } | null>(null);
 
   // Close dropdown on click outside
   useEffect(() => {
@@ -516,7 +519,7 @@ export default function MyLinksPage() {
                                 const right = window.innerWidth - r.right;
                                 // Open upwards only when there isn't room below.
                                 setMenuPos(
-                                  window.innerHeight - r.bottom < 220
+                                  window.innerHeight - r.bottom < 300
                                     ? { bottom: window.innerHeight - r.top + 6, right }
                                     : { top: r.bottom + 6, right }
                                 );
@@ -561,6 +564,36 @@ export default function MyLinksPage() {
                                     </>
                                   )}
                                 </button>
+
+                                {/* Edit fee / login details (Admin Direct Cards only) */}
+                                {canImpersonate(u) && (
+                                  <>
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        setOpenMenuId(null);
+                                        setEditing({ card: u, mode: "fee" });
+                                      }}
+                                      disabled={toggling === u.id || deleting || impersonatingId === u.id}
+                                      className="w-full px-3.5 py-2.5 flex items-center gap-2.5 text-[#343C22] hover:bg-zinc-50 transition-colors cursor-pointer font-semibold"
+                                    >
+                                      <IndianRupee className="w-4 h-4 flex-shrink-0" />
+                                      <span>Edit Fee</span>
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        setOpenMenuId(null);
+                                        setEditing({ card: u, mode: "login" });
+                                      }}
+                                      disabled={toggling === u.id || deleting || impersonatingId === u.id}
+                                      className="w-full px-3.5 py-2.5 flex items-center gap-2.5 text-[#343C22] hover:bg-zinc-50 transition-colors cursor-pointer font-semibold"
+                                    >
+                                      <KeyRound className="w-4 h-4 flex-shrink-0" />
+                                      <span>Edit Email / Password</span>
+                                    </button>
+                                  </>
+                                )}
 
                                 {/* Convert to agent / franchise */}
                                 {canImpersonate(u) && (
@@ -655,6 +688,17 @@ export default function MyLinksPage() {
           const id = renaming?.id;
           setUsers((list) => list.map((x) => (x.id === id ? { ...x, username: name } : x)));
           setActionFeedback(`Admin Direct Card address changed to /${name}. The old address forwards to it.`);
+        }}
+      />
+      <EditAdminDirectCardModal
+        card={editing?.card ?? null}
+        mode={editing?.mode ?? "fee"}
+        onClose={() => setEditing(null)}
+        onSaved={(message) => {
+          setEditing(null);
+          setActionFeedback(message);
+          setTimeout(() => setActionFeedback(null), 6000);
+          fetchUsers();
         }}
       />
       <ConvertCardModal

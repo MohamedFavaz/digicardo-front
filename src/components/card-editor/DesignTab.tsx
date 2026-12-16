@@ -143,6 +143,7 @@ function ColorInput({ label, value, onChange }: { label: string; value: string; 
 
 export function DesignTab() {
   const router = useRouter();
+  const canManageBranding = useCardEditor((s) => s.branding.canManage);
   // "Your photo" uses the first cover photo, which is uploaded in Content → Business details.
   const onEditPhoto = () => router.replace("/dashboard/editor?tab=content&section=identity", { scroll: false });
   const templateId = useCardEditor((s) => s.templateId);
@@ -381,7 +382,10 @@ export function DesignTab() {
       )}
 
       <Block title="Branding">
-        <div className="flex items-center justify-between gap-4">
+        {canManageBranding && (
+          <p className="text-[13px] text-muted-foreground">You&apos;re managing this card: set “Made with Tapwo” in Content → Buttons on your card.</p>
+        )}
+        <div className={cn("flex items-center justify-between gap-4", canManageBranding && "hidden")}>
           <div>
             <div className="text-sm font-semibold text-foreground">Show “Made with Tapwo”</div>
             <div className="text-[13px] text-muted-foreground">A small link at the bottom of your card.</div>

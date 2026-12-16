@@ -1,4 +1,5 @@
 "use client";
+import { defaultRenewalPlan, loadRenewalPlans, renewBody, type RenewalPlan } from "@/lib/franchise/renewalPlans";
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { Copy, ExternalLink, Eye, EyeOff, Loader2, PencilLine, RefreshCw, Save, Trash2 } from "lucide-react";
@@ -30,17 +31,17 @@ export default function FranchiseCardPage() {
   const [renaming, setRenaming] = useState(false);
   const [money, setMoney] = useState({ sale_amount: "", staff_commission: "", taken_by_id: "" });
   const [staff, setStaff] = useState<StaffSummary[]>([]);
-  // Renew with one of the admin's plans.
-  const [plans, setPlans] = useState<{ id: string; name: string; months: number; price: number; currency_symbol: string }[]>([]);
+  // Renew with one of the franchise's own plans or the admin's plans.
+  const [plans, setPlans] = useState<RenewalPlan[]>([]);
   const [renewPlan, setRenewPlan] = useState("");
   const [renewed, setRenewed] = useState("");
   const [renewAmount, setRenewAmount] = useState("");
 
   useEffect(() => {
-    franchiseApi<{ id: string; name: string; months: number; price: number; currency_symbol: string }[]>("franchise/cards/plans")
-      .then((r) => {
-        setPlans(r.data);
-        setRenewPlan((r.data as { id: string; months: number; is_default?: boolean }[]).find((p) => p.is_default)?.id ?? r.data.find((p) => p.months === 12)?.id ?? r.data[0]?.id ?? "");
+    loadRenewalPlans()
+      .then((list) => {
+        setPlans(list);
+        setRenewPlan(defaultRenewalPlan(list));
       })
       .catch(() => {});
   }, []);
@@ -274,7 +275,8 @@ export default function FranchiseCardPage() {
                 const plan = plans.find((p) => p.id === renewPlan);
                 const amount = renewAmount !== "" ? Number(renewAmount) : Number(plan?.price ?? 0);
                 if (!confirm(`Renew "${card.card_name}" with the ${plan?.name ?? ""} plan? Amount collected: ${rupees(amount)}.`)) return;
-                const r = await franchiseApi<FranchiseCard>(`franchise/cards/${card.id}/renew`, { method: "POST", body: { validity_plan_id: renewPlan, amount } });
+                if (!plan) return;
+                const r = await franchiseApi<FranchiseCard>(`franchise/cards/${card.id}/renew`, { method: "POST", body: renewBody(plan, amount) });
                 setCard({ ...card, ...r.data });
                 setRenewAmount("");
                 setRenewed(`Renewed. ${rupees(amount)} recorded as renewal money.`);

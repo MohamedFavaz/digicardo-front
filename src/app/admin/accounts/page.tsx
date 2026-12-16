@@ -14,6 +14,7 @@ import {
   User as UserIcon,
   Clock
 } from "lucide-react";
+import { FranchisePackageSummary } from "@/components/admin/FranchisePackageSummary";
 
 interface KpiItem {
   label: string;
@@ -228,6 +229,9 @@ export default function AdminAccountsPage() {
           </div>
         </div>
       </div>
+
+      {/* Franchise packages: revenue received vs billed, credits */}
+      <FranchisePackageSummary showLink />
 
       {/* Transactions Ledger Table */}
       <div className="bg-card border border-border rounded-2xl overflow-hidden">

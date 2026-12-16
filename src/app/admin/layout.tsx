@@ -18,7 +18,7 @@ import {
   ShieldCheck,
   Sparkles,
   UserCog,
-  Wallet, Building2 } from "lucide-react";
+  Wallet, Building2, Package } from "lucide-react";
 import { ConsoleLoading, ConsoleShell, type ConsoleNavGroup } from "@/components/console/ConsoleShell";
 import NotFound from "@/app/not-found";
 
@@ -91,6 +91,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
       items: [
         { title: "Agents", href: "/admin/agents", icon: UserCog },
         { title: "Franchises", href: "/admin/franchises", icon: Building2 },
+        { title: "Franchise packages", mobileTitle: "Packages", href: "/admin/franchise-packages", icon: Package },
         { title: "Agent cards", href: "/admin/agent-cards", icon: LayoutGrid },
         { title: "Payouts", href: "/admin/agent-finance", icon: Wallet },
       ],

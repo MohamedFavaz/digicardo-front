@@ -27,6 +27,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Switch } from "@/components/card-editor/fields";
+import { FranchiseDomainConnect } from "@/components/partner/FranchiseDomainConnect";
+import type { DnsInstructions } from "@/lib/api/agent-site";
 import { ConsolePage, PageHeader, StatusPill } from "@/components/console/ui";
 import { PartnerPreviewFrame } from "@/components/partner/editor/PartnerPreviewFrame";
 import {
@@ -100,6 +102,10 @@ export default function AgentSitePage() {
   const [content, setContent] = React.useState<PartnerContent | null>(null);
   const [slug, setSlug] = React.useState("");
   const [customers, setCustomers] = React.useState<PartnerCard[]>([]);
+  // Franchise owners connect their own domain here; agents ask the Tapwo team.
+  const [dns, setDns] = React.useState<DnsInstructions | null>(null);
+  const [isFranchise, setIsFranchise] = React.useState(false);
+  React.useEffect(() => setIsFranchise(window.location.pathname.startsWith("/franchise")), []);
   const [loadError, setLoadError] = React.useState<string | null>(null);
   const [status, setStatus] = React.useState<"saved" | "unsaved" | "saving" | "error">("saved");
   const [saveError, setSaveError] = React.useState<string | null>(null);
@@ -116,6 +122,7 @@ export default function AgentSitePage() {
         setContent(d.site.content);
         setSlug(d.site.slug);
         setCustomers(d.customers);
+        setDns(d.dns ?? null);
       })
       .catch((e: Error) => setLoadError(e.message));
   }, []);
@@ -335,7 +342,18 @@ export default function AgentSitePage() {
           <p className="px-1 pt-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#9A9C8F]">Settings</p>
           <Card title="Address & Google" hint="Your page link and search listing" icon={Search} open={open === "seo"} onToggle={() => setOpen(open === "seo" ? "" : "seo")}>
             <div className="space-y-5">
+              {isFranchise && (
+                <FranchiseDomainConnect
+                  site={site}
+                  dns={dns}
+                  onSite={(next, nextDns) => {
+                    setSite(next);
+                    if (nextDns) setDns(nextDns);
+                  }}
+                />
+              )}
               {site.domain && site.domain_status === "active" ? (
+                isFranchise ? null : (
                 <div className="flex items-start gap-3 rounded-2xl bg-[#EEF2E4] p-4">
                   <Globe className="mt-0.5 h-5 w-5 shrink-0 text-[#343C22]" aria-hidden="true" />
                   <div className="text-sm">
@@ -343,6 +361,7 @@ export default function AgentSitePage() {
                     <p className="text-[#5E6054]">Your own domain is live. Your page is at the root and your customers’ cards at {site.domain}/name.</p>
                   </div>
                 </div>
+                )
               ) : (
                 <div>
                   <label htmlFor="lp-slug" className="text-sm font-medium text-foreground">
@@ -365,9 +384,11 @@ export default function AgentSitePage() {
                       className="h-11 min-w-0 flex-1 bg-transparent px-3 text-sm outline-none"
                     />
                   </div>
-                  <p className="mt-1.5 text-[13px] text-muted-foreground">
-                    {site.domain ? `Your domain ${site.domain} is being connected by the Tapwo team.` : "Want your own domain (like yourbrand.in)? Ask the Tapwo team — they can connect it for you."}
-                  </p>
+                  {!isFranchise && (
+                    <p className="mt-1.5 text-[13px] text-muted-foreground">
+                      {site.domain ? `Your domain ${site.domain} is being connected by the Tapwo team.` : "Want your own domain (like yourbrand.in)? Ask the Tapwo team — they can connect it for you."}
+                    </p>
+                  )}
                 </div>
               )}
               <SeoForm content={content} set={set} />

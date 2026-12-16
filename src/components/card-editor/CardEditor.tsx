@@ -29,15 +29,15 @@ function SaveIndicator({ onRetry }: { onRetry: () => void }) {
   const status = useCardEditor((s) => s.status);
   const error = useCardEditor((s) => s.error);
   const map = {
-    saved: { icon: CheckCircle2, text: "All changes saved", cls: "text-success" },
-    unsaved: { icon: Loader2, text: "Saving soon…", cls: "text-muted-foreground" },
-    saving: { icon: Loader2, text: "Saving…", cls: "text-muted-foreground" },
-    error: { icon: AlertTriangle, text: error ?? "Couldn't save", cls: "text-destructive" },
-    offline: { icon: CloudOff, text: error ?? "Offline — will retry", cls: "text-warning" },
+    saved: { icon: CheckCircle2, text: "All changes saved", cls: "border-[#BBF7D0]/80 bg-[#F0FDF4]/80 text-[#15803D]" },
+    unsaved: { icon: Loader2, text: "Saving soon…", cls: "border-white/80 bg-white/70 text-muted-foreground" },
+    saving: { icon: Loader2, text: "Saving…", cls: "border-white/80 bg-white/70 text-muted-foreground" },
+    error: { icon: AlertTriangle, text: error ?? "Couldn't save", cls: "border-destructive/20 bg-destructive/5 text-destructive" },
+    offline: { icon: CloudOff, text: error ?? "Offline — will retry", cls: "border-[#FDE68A] bg-[#FFFBEB]/80 text-[#B45309]" },
   } as const;
   const { icon: Icon, text, cls } = map[status];
   return (
-    <span role="status" aria-live="polite" className={cn("inline-flex min-w-0 items-center gap-1.5 text-[13px] font-medium", cls)}>
+    <span role="status" aria-live="polite" className={cn("inline-flex h-8 min-w-0 max-w-full items-center gap-1.5 rounded-lg border px-2.5 text-[13px] font-semibold transition-colors", cls)}>
       <Icon className={cn("h-4 w-4 shrink-0", status === "saving" && "animate-spin", status === "unsaved" && "opacity-0")} aria-hidden="true" />
       <span className="truncate" title={text}>{text}</span>
       {status === "error" && (
@@ -71,7 +71,7 @@ function Tabs({ tab, onChange }: { tab: EditorTab; onChange: (t: EditorTab) => v
     { id: "design" as const, label: "Design", icon: Palette },
   ];
   return (
-    <div role="tablist" aria-label="Editor" className="inline-flex rounded-[10px] bg-muted p-[3px]">
+    <div role="tablist" aria-label="Editor" className="inline-flex rounded-xl border border-white/60 bg-[#18181B]/[0.05] p-1">
       {tabs.map(({ id, label, icon: Icon }) => (
         <button
           key={id}
@@ -79,7 +79,10 @@ function Tabs({ tab, onChange }: { tab: EditorTab; onChange: (t: EditorTab) => v
           role="tab"
           aria-selected={tab === id}
           onClick={() => onChange(id)}
-          className={cn("inline-flex h-9 items-center gap-1.5 rounded-lg px-4 text-sm transition-colors", tab === id ? "bg-card font-semibold text-foreground shadow-xs" : "font-medium text-[#52525B] hover:text-foreground")}
+          className={cn(
+            "inline-flex h-9 items-center gap-1.5 rounded-[9px] px-4 text-sm transition-all duration-200",
+            tab === id ? "bg-white font-semibold text-foreground shadow-[0_1px_2px_rgba(16,24,40,0.06),0_2px_8px_rgba(16,24,40,0.06)]" : "font-medium text-[#52525B] hover:bg-white/50 hover:text-foreground"
+          )}
         >
           <Icon className="h-4 w-4" aria-hidden="true" />
           {label}
@@ -117,6 +120,26 @@ export function CardEditor() {
   const username = useCardEditor((s) => s.profile?.username);
   const [loadError, setLoadError] = React.useState<string | null>(null);
   const [mobileView, setMobileView] = React.useState<"edit" | "preview">("edit");
+
+  // Once the toolbar is pinned, a frosted strip fills the gap above it so the page
+  // doesn't show through while scrolling.
+  const toolbarRef = React.useRef<HTMLDivElement>(null);
+  const [stuck, setStuck] = React.useState(false);
+  React.useEffect(() => {
+    const check = () => {
+      const el = toolbarRef.current;
+      if (!el) return;
+      const top = parseFloat(getComputedStyle(el).top) || 0;
+      setStuck(el.getBoundingClientRect().top <= top + 0.5 && window.scrollY > 0);
+    };
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, []);
   const { saveNow } = useAutosave();
 
   const tab: EditorTab = params.get("tab") === "design" ? "design" : "content";
@@ -126,6 +149,7 @@ export function CardEditor() {
     q.delete("section");
     router.replace(`/dashboard/editor?${q.toString()}`, { scroll: false });
     setMobileView("edit");
+    setOpenSection(null);
   };
 
   const fetchEditor = React.useCallback(async () => {
@@ -154,7 +178,6 @@ export function CardEditor() {
   React.useEffect(() => {
     if (!loaded || !sectionParam) return;
     setOpenSection(sectionParam);
-    window.setTimeout(() => document.getElementById(`panel-${sectionParam}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
   }, [loaded, sectionParam, setOpenSection]);
 
   // Ctrl/Cmd+Z and Ctrl/Cmd+Shift+Z (not while typing in a field: the browser undoes text there).
@@ -187,24 +210,40 @@ export function CardEditor() {
   return (
     <div className="pb-24 lg:pb-0">
       {/* Toolbar */}
-      <div className="sticky top-0 z-20 -mx-4 mb-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border bg-background/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:top-16">
-        <div className="hidden sm:block">
-          <Tabs tab={tab} onChange={setTab} />
-        </div>
-        <div className="min-w-0 flex-1">{loaded && <SaveIndicator onRetry={() => void saveNow()} />}</div>
-        <div className="flex items-center gap-1">
-          <button type="button" onClick={undo} disabled={!canUndo} aria-label="Undo" title="Undo (Ctrl+Z)" className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-semibold text-[#52525B] hover:bg-muted disabled:opacity-40">
-            <Undo2 className="h-4 w-4" aria-hidden="true" />
-            <span className="hidden md:inline">Undo</span>
-          </button>
-          <button type="button" onClick={redo} disabled={!canRedo} aria-label="Redo" title="Redo (Ctrl+Shift+Z)" className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#52525B] hover:bg-muted disabled:opacity-40">
-            <Redo2 className="h-4 w-4" aria-hidden="true" />
-          </button>
-          {username && (
-            <Link href={`/${username}`} target="_blank" rel="noopener noreferrer" className="ml-1 hidden h-9 items-center gap-1.5 rounded-lg border border-input bg-card px-3 text-sm font-semibold hover:bg-muted sm:inline-flex md:hidden">
-              View card <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
+      <div
+        ref={toolbarRef}
+        className="sticky top-14 isolate z-20 -mx-4 -mt-2 mb-4 px-4 pb-2 pt-2 sm:-mx-6 sm:px-6 md:top-0 md:-mt-3 md:pt-3 lg:-mx-8 lg:px-8"
+      >
+        <span
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none absolute inset-0 -z-10 bg-[#F3F2EE]/80 backdrop-blur-md transition-opacity duration-200 [mask-image:linear-gradient(to_bottom,#000_70%,transparent)]",
+            stuck ? "opacity-100" : "opacity-0"
           )}
+        />
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-white/70 bg-white/75 p-2 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_10px_30px_-12px_rgba(16,24,40,0.15)] backdrop-blur-xl backdrop-saturate-150">
+          <div className="hidden sm:block">
+            <Tabs tab={tab} onChange={setTab} />
+          </div>
+          <div className="min-w-0 flex-1 pl-1 sm:pl-0">{loaded && <SaveIndicator onRetry={() => void saveNow()} />}</div>
+          <div className="flex items-center gap-2">
+            <div className="flex items-center rounded-xl border border-white/60 bg-[#18181B]/[0.05] p-1">
+              <button type="button" onClick={undo} disabled={!canUndo} aria-label="Undo" title="Undo (Ctrl+Z)" className="inline-flex h-8 items-center gap-1.5 rounded-[9px] px-2.5 text-sm font-semibold text-[#3F3F46] transition-colors hover:bg-white hover:shadow-sm disabled:pointer-events-none disabled:opacity-35">
+                <Undo2 className="h-4 w-4" aria-hidden="true" />
+                <span className="hidden md:inline">Undo</span>
+              </button>
+              <span className="mx-0.5 h-4 w-px bg-[#18181B]/10" aria-hidden="true" />
+              <button type="button" onClick={redo} disabled={!canRedo} aria-label="Redo" title="Redo (Ctrl+Shift+Z)" className="inline-flex h-8 items-center gap-1.5 rounded-[9px] px-2.5 text-sm font-semibold text-[#3F3F46] transition-colors hover:bg-white hover:shadow-sm disabled:pointer-events-none disabled:opacity-35">
+                <Redo2 className="h-4 w-4" aria-hidden="true" />
+                <span className="hidden md:inline">Redo</span>
+              </button>
+            </div>
+            {username && (
+              <Link href={`/${username}`} target="_blank" rel="noopener noreferrer" className="hidden h-10 items-center gap-1.5 rounded-xl border border-white/70 bg-white/70 px-3 text-sm font-semibold hover:bg-white sm:inline-flex md:hidden">
+                View card <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            )}
+          </div>
         </div>
       </div>
 
@@ -218,7 +257,7 @@ export function CardEditor() {
             {tab === "content" ? <ContentTab /> : <DesignTab />}
           </div>
           <PreviewPanel
-            className={cn("lg:sticky lg:top-[136px]", mobileView === "edit" && "hidden lg:flex")}
+            className={cn("lg:sticky lg:top-[92px]", mobileView === "edit" && "hidden lg:flex")}
             onEditRequest={() => {
               setMobileView("edit");
               if (tab !== "content") setTab("content");
@@ -233,7 +272,7 @@ export function CardEditor() {
           {[
             { id: "content", label: "Content", icon: ListChecks, active: mobileView === "edit" && tab === "content", go: () => setTab("content") },
             { id: "design", label: "Design", icon: Palette, active: mobileView === "edit" && tab === "design", go: () => setTab("design") },
-            { id: "preview", label: "Preview", icon: Eye, active: mobileView === "preview", go: () => setMobileView("preview") },
+            { id: "preview", label: "Preview", icon: Eye, active: mobileView === "preview", go: () => { setOpenSection(null); setMobileView("preview"); } },
           ].map(({ id, label, icon: Icon, active, go }) => (
             <button key={id} type="button" onClick={go} aria-pressed={active} className={cn("inline-flex h-11 items-center justify-center gap-1.5 rounded-lg text-sm", active ? "bg-card font-semibold text-foreground shadow-xs" : "font-medium text-[#52525B]")}>
               <Icon className="h-4 w-4" aria-hidden="true" />

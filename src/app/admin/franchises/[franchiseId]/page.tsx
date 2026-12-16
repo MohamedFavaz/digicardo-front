@@ -5,9 +5,10 @@ import { CreditCard, Gauge, IndianRupee, Loader2, Save, Trash2, Users } from "lu
 import { ConsolePage, DataTable, EmptyState, PageHeader, Panel, StatCard, StatusPill } from "@/components/console/ui";
 import { OpenPanelButton } from "@/components/admin/OpenPanelButton";
 import { FranchisePricing, franchisePaysLabel, type FranchisePayMode } from "@/components/admin/FranchisePricing";
-import { AgentSitePanel } from "@/components/admin/AgentSitePanel";
 import { FranchisePaymentsPanel, dueLabel, type FranchiseBilling } from "@/components/admin/FranchisePaymentsPanel";
+import { FranchisePackagesPanel } from "@/components/admin/FranchisePackagesPanel";
 import { FranchiseApiError, commissionLabel, franchiseApi, rupees, shortDate, type StaffSummary } from "@/lib/franchise/api";
+import { AgentSitePanel } from "@/components/admin/AgentSitePanel";
 
 interface Detail {
   franchise: {
@@ -36,6 +37,8 @@ export default function AdminFranchisePage() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState("");
   const [note, setNote] = useState("");
+  // Bumped when a package is added/removed so the payments panel shows the new balance.
+  const [billingVersion, setBillingVersion] = useState(0);
 
   const load = useCallback(() => {
     franchiseApi<Detail>(`admin/franchises/${franchiseId}`)
@@ -172,7 +175,15 @@ export default function AdminFranchisePage() {
         )}
       </Panel>
 
-      <FranchisePaymentsPanel franchiseId={f.id} onChange={load} />
+      <FranchisePackagesPanel
+        franchiseId={f.id}
+        onChange={() => {
+          load();
+          setBillingVersion((v) => v + 1);
+        }}
+      />
+
+      <FranchisePaymentsPanel key={billingVersion} franchiseId={f.id} onChange={load} />
 
       <Panel title="Franchise settings">
         <form

@@ -354,7 +354,7 @@ export interface PublicProfile {
   /** Domain of the agent who made this card (card lives at https://{agent_domain}/{username}). */
   agent_domain?: string | null;
   /** The agent's brand, shown instead of "Made with Tapwo". */
-  agent_brand?: { name: string; url: string } | null;
+  agent_brand?: { name: string; url: string; logo_url?: string | null; kind?: "agent" | "franchise" } | null;
   show_branding?: boolean;
   created_at?: string;
   stats?: PublicProfileStats;

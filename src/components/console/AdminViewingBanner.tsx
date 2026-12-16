@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { ArrowLeft, Loader2, ShieldCheck } from "lucide-react";
+import { ImpersonationBar } from "@/components/dashboard/ImpersonationBar";
 import { stopImpersonationAndLeave } from "@/lib/auth/switch-account";
 
 /**
@@ -33,27 +33,18 @@ export function AdminViewingBanner() {
   if (!name) return null;
 
   return (
-    <div role="status" className="flex items-center justify-between gap-3 rounded-2xl bg-foreground px-4 py-2.5 text-white mx-4 mt-4 sm:mx-6 lg:mx-8">
-      <div className="flex min-w-0 items-center gap-2.5 text-sm">
-        <ShieldCheck className="h-4 w-4 shrink-0 text-[#C4B5FD]" aria-hidden="true" />
-        <span className="shrink-0 font-semibold">{mode === "franchise_owner" ? "Owner mode" : "Admin mode"}</span>
-        <span className="hidden text-white/70 sm:inline">·</span>
-        <span className="truncate text-white/80">
-          Viewing <span className="font-semibold text-white">{name}</span>&apos;s panel
-        </span>
-      </div>
-      <button
-        type="button"
-        disabled={leaving}
-        onClick={() => {
-          setLeaving(true);
-          void stopImpersonationAndLeave();
-        }}
-        className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-white px-3 text-sm font-semibold text-foreground hover:bg-white/90 disabled:opacity-60"
-      >
-        {leaving ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <ArrowLeft className="h-4 w-4" aria-hidden="true" />}
-        {leaving ? "Returning…" : mode === "franchise_owner" ? "Back to owner" : "Back to admin"}
-      </button>
-    </div>
+    <ImpersonationBar
+      className="pb-1"
+      mode={mode === "franchise_owner" ? "Owner mode" : "Admin mode"}
+      name={name}
+      prefix="Viewing "
+      suffix="'s panel"
+      exitLabel={mode === "franchise_owner" ? "Back to owner" : "Back to admin"}
+      exiting={leaving}
+      onExit={() => {
+        setLeaving(true);
+        void stopImpersonationAndLeave();
+      }}
+    />
   );
 }

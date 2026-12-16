@@ -114,7 +114,10 @@ export function NestlyConsoleSidebar({
   const PrimaryIcon = primaryAction?.icon ?? Plus;
 
   return (
-    <aside className="sticky top-0 hidden h-screen w-[296px] shrink-0 flex-col border-r border-[#343C22]/[0.12] px-5 py-5 md:flex">
+    <aside className="sticky top-3 isolate my-3 ml-3 hidden h-[calc(100vh-1.5rem)] w-[284px] shrink-0 flex-col overflow-hidden rounded-[22px] border border-white/70 bg-gradient-to-b from-white/65 via-white/40 to-white/30 px-4 py-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_1px_2px_rgba(16,24,40,0.04),0_20px_50px_-20px_rgba(16,24,40,0.25)] ring-1 ring-[#18181B]/[0.04] backdrop-blur-2xl backdrop-saturate-150 md:flex">
+      {/* Soft colour glows behind the frosted glass (same as the owner dashboard sidebar). */}
+      <span aria-hidden="true" className="pointer-events-none absolute -left-16 -top-16 -z-10 h-56 w-56 rounded-full bg-[#C4B5FD]/35 blur-3xl" />
+      <span aria-hidden="true" className="pointer-events-none absolute -bottom-20 -right-16 -z-10 h-64 w-64 rounded-full bg-[#BBD5A0]/45 blur-3xl" />
       <Link href={homeHref} prefetch={false} className="flex items-center gap-2 px-3" aria-label="Tapwo home">
         <TapwoLogo size="md" />
         {role && <span className="ml-1 rounded-full border border-white bg-white/70 px-2 py-0.5 text-[11px] font-medium text-[#5E6054]">{role}</span>}

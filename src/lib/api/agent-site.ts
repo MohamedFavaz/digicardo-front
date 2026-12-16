@@ -48,7 +48,7 @@ export interface AdminAgentSite {
 }
 
 export const agentSiteApi = {
-  get: () => call<{ site: PartnerSiteOwner; customers: PartnerCard[]; unread_leads: number }>("/agent/site"),
+  get: () => call<{ site: PartnerSiteOwner; customers: PartnerCard[]; unread_leads: number; dns?: DnsInstructions }>("/agent/site"),
   save: (content: PartnerContent, slug?: string) =>
     call<{ site: PartnerSiteOwner }>("/agent/site", { method: "PUT", body: JSON.stringify({ content, ...(slug ? { slug } : {}) }) }),
   publish: (published: boolean) => call<{ site: PartnerSiteOwner }>("/agent/site/publish", { method: "POST", body: JSON.stringify({ published }) }),
@@ -60,6 +60,18 @@ export const agentSiteApi = {
   leads: (page = 1) => call<{ items: AgentLead[]; pagination: { current_page: number; last_page: number; total: number }; unread: number }>(`/agent/leads?page=${page}`),
   markLeadRead: (id: string) => call<{ id: string }>(`/agent/leads/${id}/read`, { method: "PATCH" }),
   deleteLead: (id: string) => call<null>(`/agent/leads/${id}`, { method: "DELETE" }),
+};
+
+export interface DnsInstructions {
+  a_records: string[];
+  cname_target: string;
+}
+
+/** Franchise owner: connect their own domain to the landing page (agents ask an admin). */
+export const franchiseDomainApi = {
+  set: (domain: string) => call<{ site: PartnerSiteOwner; dns: DnsInstructions }>("/franchise/site/domain", { method: "PUT", body: JSON.stringify({ domain }) }),
+  check: () => call<{ site: PartnerSiteOwner; dns: DnsInstructions }>("/franchise/site/domain/check", { method: "POST" }),
+  remove: () => call<{ site: PartnerSiteOwner; dns: DnsInstructions }>("/franchise/site/domain", { method: "DELETE" }),
 };
 
 export const adminAgentSiteApi = {

@@ -1,4 +1,5 @@
 "use client";
+import { defaultRenewalPlan, loadRenewalPlans, renewBody, type RenewalPlan } from "@/lib/franchise/renewalPlans";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { CalendarClock, CheckCircle2, Loader2, RefreshCw } from "lucide-react";
@@ -7,15 +8,6 @@ import { FilterTabs } from "@/components/console/Pager";
 import { useFranchise } from "@/components/franchise/FranchiseContext";
 import { ExpiryLabel } from "@/components/partner/CardExpiry";
 import { franchiseApi } from "@/lib/franchise/api";
-
-interface Plan {
-  id: string;
-  name: string;
-  months: number;
-  price: number;
-  currency_symbol: string;
-  is_default?: boolean;
-}
 
 interface Row {
   id: string;
@@ -34,7 +26,7 @@ type Tab = "all" | "expired" | "soon";
 export default function FranchiseRenewalsPage() {
   const me = useFranchise();
   const [rows, setRows] = useState<Row[] | null>(null);
-  const [plans, setPlans] = useState<Plan[]>([]);
+  const [plans, setPlans] = useState<RenewalPlan[]>([]);
   const [choice, setChoice] = useState<Record<string, string>>({});
   const [amounts, setAmounts] = useState<Record<string, string>>({});
   const [tab, setTab] = useState<Tab>("all");
@@ -50,10 +42,10 @@ export default function FranchiseRenewalsPage() {
 
   useEffect(() => {
     load();
-    franchiseApi<Plan[]>("franchise/cards/plans").then((r) => setPlans(r.data)).catch(() => {});
+    loadRenewalPlans().then(setPlans).catch(() => {});
   }, [load]);
 
-  const defaultPlan = plans.find((p) => p.is_default)?.id ?? plans.find((p) => p.months === 12)?.id ?? plans[0]?.id ?? "";
+  const defaultPlan = defaultRenewalPlan(plans);
 
   async function renew(row: Row) {
     const planId = choice[row.id] || defaultPlan;
@@ -63,7 +55,7 @@ export default function FranchiseRenewalsPage() {
     setBusy(row.id);
     setError("");
     try {
-      await franchiseApi(`franchise/cards/${row.id}/renew`, { method: "POST", body: { validity_plan_id: planId, amount } });
+      await franchiseApi(`franchise/cards/${row.id}/renew`, { method: "POST", body: renewBody(plan, amount) });
       setDone((d) => [...d, row.id]);
       setTimeout(() => {
         setDone((d) => d.filter((x) => x !== row.id));

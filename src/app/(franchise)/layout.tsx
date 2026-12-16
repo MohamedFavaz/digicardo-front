@@ -2,7 +2,7 @@
 import { ReactNode, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Banknote, BarChart3, CalendarClock, CreditCard, HandCoins, Home, Inbox, KeyRound, LayoutTemplate, PlusCircle, Users, Wallet } from "lucide-react";
+import { Banknote, BarChart3, CalendarClock, CreditCard, HandCoins, Home, Inbox, KeyRound, LayoutTemplate, PlusCircle, Tags, Users, Wallet } from "lucide-react";
 import { AdminViewingBanner } from "@/components/console/AdminViewingBanner";
 import { ExpiryAlert } from "@/components/partner/CardExpiry";
 import { ConsoleLoading, ConsoleShell, type ConsoleNavGroup } from "@/components/console/ConsoleShell";
@@ -30,6 +30,8 @@ function buildNav(isOwner: boolean, renewals: number, handovers: number): Consol
         },
         // Badge: expired cards + cards expiring within a week.
         { title: "Renewals", href: "/franchise/renewals", icon: CalendarClock, badge: renewals },
+        // Owner: the franchise's own plans and the prices it sells cards at.
+        ...(isOwner ? [{ title: "Plans & prices", href: "/franchise/plans", icon: Tags }] : []),
       ],
     },
     isOwner

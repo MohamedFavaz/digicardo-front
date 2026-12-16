@@ -47,11 +47,13 @@ export function ProfileRenderer({
 
   const footer = (
     <>
-      {"agent_brand" in profile && profile.agent_brand ? (
-        <AgentBranding name={profile.agent_brand.name} url={profile.agent_brand.url} />
-      ) : (
-        showBranding && <CardBranding />
-      )}
+      {/* Hidden by the owner's plan setting or by an admin / franchise owner. */}
+      {showBranding &&
+        ("agent_brand" in profile && profile.agent_brand ? (
+          <AgentBranding name={profile.agent_brand.name} url={profile.agent_brand.url} logoUrl={profile.agent_brand.logo_url} kind={profile.agent_brand.kind} />
+        ) : (
+          <CardBranding />
+        ))}
       {!isPreview && profile.username && <ReportProfileModal username={profile.username} />}
     </>
   );

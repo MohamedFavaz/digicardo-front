@@ -9,6 +9,7 @@ import { TEMPLATE_MANIFESTS } from "@/templates/manifests";
 import { TEMPLATE_PREVIEW } from "@/lib/templates/previews";
 import { agentImpersonate } from "@/lib/agent/impersonate";
 import { franchiseImpersonate } from "@/lib/franchise/api";
+import { BrandingToggle } from "./BrandingToggle";
 
 /** Every approved template, Classic first (same order as the editor's Design tab). */
 const TEMPLATES = Object.values(TEMPLATE_MANIFESTS);
@@ -46,9 +47,14 @@ export function CreateCardForm({ panel }: { panel: "agent" | "franchise" }) {
   // Franchise owner only: who took this order (the owner or one of their active staff).
   const [takers, setTakers] = useState<{ id: string; name: string }[] | null>(null);
   const [takenBy, setTakenBy] = useState("");
+  // Franchise owners choose whether the card shows "Made with Tapwo".
+  const [isOwner, setIsOwner] = useState(false);
+  const [showBranding, setShowBranding] = useState(true);
   // The admin's validity plans: the card expires after the chosen plan's months.
   const [plans, setPlans] = useState<{ id: string; name: string; months: number; price: number; currency_symbol: string }[]>([]);
   const [planId, setPlanId] = useState("");
+  // Franchise only: its own plans and selling prices. Chosen in the same picker as "own:<id>".
+  const [ownPlans, setOwnPlans] = useState<{ id: string; name: string; months: number; price: number | string }[]>([]);
 
   const [form, setForm] = useState({
     customer_name: "", customer_email: "", customer_phone: "",
@@ -77,7 +83,33 @@ export function CreateCardForm({ panel }: { panel: "agent" | "franchise" }) {
       .catch(() => {});
   }, [apiBase]);
 
-  const chosenPlan = plans.find((p) => p.id === planId);
+  // The franchise's own plans come first and start selected, with their price filled in.
+  useEffect(() => {
+    if (!isFranchise) return;
+    fetch(`${apiBase}/card-plans?active=1`, { credentials: "include" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => {
+        const list = Array.isArray(json?.data) ? json.data : [];
+        setOwnPlans(list);
+        if (list.length) {
+          setPlanId(`own:${list[0].id}`);
+          setForm((f) => (f.sale_amount ? f : { ...f, sale_amount: String(Number(list[0].price)) }));
+        }
+      })
+      .catch(() => {});
+  }, [apiBase, isFranchise]);
+
+  const ownPlanId = planId.startsWith("own:") ? planId.slice(4) : null;
+  const chosenOwnPlan = ownPlans.find((p) => p.id === ownPlanId);
+
+  function choosePlan(value: string) {
+    setPlanId(value);
+    const own = value.startsWith("own:") ? ownPlans.find((p) => p.id === value.slice(4)) : null;
+    // A plan of your own sets the price; it can still be changed for a discount.
+    if (own) updateField("sale_amount", String(Number(own.price)));
+  }
+
+  const chosenPlan = chosenOwnPlan ?? plans.find((p) => p.id === planId);
   const planExpiry = chosenPlan
     ? (() => {
         const d = new Date();
@@ -94,6 +126,7 @@ export function CreateCardForm({ panel }: { panel: "agent" | "franchise" }) {
       fetch("/api/bff/v1/franchise/staff", { credentials: "include" }).then((r) => (r.ok ? r.json() : null)),
     ])
       .then(([me, staff]) => {
+        if (me?.data?.is_owner) setIsOwner(true);
         if (!me?.data?.is_owner || !Array.isArray(staff?.data)) return;
         const active = (staff.data as { id: string; name: string; status: string }[]).filter((x) => x.status === "active");
         setTakers([{ id: me.data.user.id, name: "Me (owner)" }, ...active.map((x) => ({ id: x.id, name: x.name }))]);
@@ -122,8 +155,10 @@ export function CreateCardForm({ panel }: { panel: "agent" | "franchise" }) {
     const cleanedForm: Record<string, unknown> = { ...form };
     const optionalFields = ["customer_phone", "display_name", "card_name", "bio", "password", "notes", "sale_amount"];
     if (!isFranchise) delete cleanedForm.sale_amount;
-    if (planId) cleanedForm.validity_plan_id = planId;
+    if (ownPlanId) cleanedForm.franchise_plan_id = ownPlanId;
+    else if (planId) cleanedForm.validity_plan_id = planId;
     if (isFranchise && takers && takenBy) cleanedForm.taken_by_id = takenBy;
+    if (isFranchise && isOwner) cleanedForm.show_branding = showBranding;
     for (const field of optionalFields) {
       if (typeof cleanedForm[field] === "string" && (cleanedForm[field] as string).trim() === "") {
         delete cleanedForm[field];
@@ -142,7 +177,10 @@ export function CreateCardForm({ panel }: { panel: "agent" | "franchise" }) {
       const res = await fetch(`${apiBase}/cards`, {
         method: "POST", credentials: "include",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(parsed.data),
+        // On your own plan an empty amount means "not paid yet" (sent as null, not the plan price).
+        body: JSON.stringify(
+          ownPlanId && (parsed.data as { sale_amount?: number }).sale_amount === undefined ? { ...parsed.data, sale_amount: null } : parsed.data
+        ),
       });
       const json = await res.json();
       if (json.success) {
@@ -537,23 +575,35 @@ export function CreateCardForm({ panel }: { panel: "agent" | "franchise" }) {
 
             </div>
 
-            {plans.length > 0 && (
+            {(plans.length > 0 || ownPlans.length > 0) && (
               <div>
                 <label htmlFor="card-plan" className="text-xs font-medium text-[#52525B] mb-1.5 block">Plan</label>
                 <select
                   id="card-plan"
                   value={planId}
-                  onChange={(e) => setPlanId(e.target.value)}
+                  onChange={(e) => choosePlan(e.target.value)}
                   className="w-full px-3 py-2 rounded-lg border border-border bg-card text-xs font-medium text-foreground focus:outline-none focus:ring-1 focus:ring-[#5B3FE4] focus:border-[#5B3FE4]"
                 >
-                  <option value="">No expiry</option>
-                  {plans.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.name} · {p.currency_symbol}{Number(p.price).toLocaleString("en-IN")}
-                    </option>
-                  ))}
+                  {ownPlans.length > 0 && (
+                    <optgroup label="Your plans">
+                      {ownPlans.map((p) => (
+                        <option key={p.id} value={`own:${p.id}`}>
+                          {p.name} · ₹{Number(p.price).toLocaleString("en-IN")}
+                        </option>
+                      ))}
+                    </optgroup>
+                  )}
+                  <optgroup label={ownPlans.length > 0 ? "Validity only" : "Plans"}>
+                    <option value="">No expiry</option>
+                    {plans.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {ownPlans.length > 0 ? p.name : `${p.name} · ${p.currency_symbol}${Number(p.price).toLocaleString("en-IN")}`}
+                      </option>
+                    ))}
+                  </optgroup>
                 </select>
                 <FieldError field="validity_plan_id" />
+                <FieldError field="franchise_plan_id" />
                 <p className="text-xs text-muted-foreground mt-1">
                   {planExpiry ? `The card will expire on ${planExpiry}.` : "The card will not expire."}
                 </p>
@@ -577,6 +627,8 @@ export function CreateCardForm({ panel }: { panel: "agent" | "franchise" }) {
                 <p className="text-xs text-muted-foreground mt-1">The card and its commission go to this person.</p>
               </div>
             )}
+
+            {isFranchise && isOwner && <BrandingToggle checked={showBranding} onChange={setShowBranding} />}
 
             {isFranchise && (
               <div>

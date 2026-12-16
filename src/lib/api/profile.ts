@@ -21,6 +21,13 @@ export interface EditorData {
   blocks: ProfileBlock[];
   templates: TemplateManifest[];
   version: number;
+  /** "Made with Tapwo" set by an admin / franchise owner; can_manage is true while they're signed in here. */
+  branding?: {
+    hide: boolean;
+    can_manage: boolean;
+    /** Agent / franchise brand shown instead of "Made with Tapwo". */
+    partner?: { name: string; url: string; logo_url?: string | null; kind?: "agent" | "franchise" } | null;
+  };
 }
 
 export interface AppearanceData {
@@ -81,6 +88,11 @@ export const profileApi = {
   /** Load the card editor in one call. */
   getEditor: async (): Promise<EditorData> => {
     return apiClient.get<EditorData>("/profile/editor");
+  },
+
+  /** Admin / franchise owner only: hide or show "Made with Tapwo" on this card. */
+  setBranding: async (hide: boolean): Promise<{ hide: boolean }> => {
+    return apiClient.patch<{ hide: boolean }>("/profile/branding", { hide });
   },
 
   /** Replace the given parts of the card content (optimistic locking via `version`). */

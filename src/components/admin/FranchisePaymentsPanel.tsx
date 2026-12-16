@@ -89,7 +89,7 @@ export function FranchisePaymentsPanel({ franchiseId, onChange }: { franchiseId:
   return (
     <Panel
       title="Payments from franchise"
-      description="What the franchise owes you (its fee and any per-card charges) and what it has paid."
+      description="What the franchise owes you (packages, fee and any per-card charges) and what it has paid. Each payment recorded here is counted once in your Revenue."
       action={
         !adding && (
           <button
@@ -108,7 +108,7 @@ export function FranchisePaymentsPanel({ franchiseId, onChange }: { franchiseId:
     >
       <div className="grid grid-cols-2 gap-px bg-[#E9E9E2] lg:grid-cols-4">
         {[
-          { label: "Franchise fee", value: summary?.fee },
+          { label: "Packages & fee", value: summary?.fee },
           { label: "Per-card charges", value: summary?.per_card },
           { label: "Received", value: summary?.received },
           { label: due < -0.009 ? "Paid ahead" : "Still due", value: Math.abs(due), strong: true },

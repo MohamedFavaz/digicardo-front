@@ -2,11 +2,12 @@
 import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { AtSign, CalendarClock, Check, CheckCircle2, Copy, ExternalLink, Eye, Loader2, LogIn, Mail, Palette, Phone, PlusCircle, User } from "lucide-react";
+import { AtSign, CalendarClock, Check, CheckCircle2, Copy, ExternalLink, Eye, IndianRupee, Loader2, LogIn, Mail, Palette, Phone, PlusCircle, User } from "lucide-react";
 import { ConsolePage, PageHeader, Panel } from "@/components/console/ui";
 import { usernameApi } from "@/lib/api/username";
 import { adminImpersonate } from "@/lib/admin/impersonate";
 import { FranchiseApiError, franchiseApi } from "@/lib/franchise/api";
+import { BrandingToggle } from "@/components/partner/BrandingToggle";
 import { TEMPLATE_PREVIEW } from "@/lib/templates/previews";
 import { TEMPLATE_MANIFESTS } from "@/templates/manifests";
 import { cn } from "@/lib/utils";
@@ -70,6 +71,9 @@ function CreateCard() {
   const [templateId, setTemplateId] = useState("vcard");
   const [plans, setPlans] = useState<Plan[]>([]);
   const [planId, setPlanId] = useState("");
+  // Price this card is actually sold for. Empty = the plan's list price.
+  const [customPrice, setCustomPrice] = useState("");
+  const [showBranding, setShowBranding] = useState(true);
   const [check, setCheck] = useState<{ state: "idle" | "checking" | "ok" | "bad"; message?: string }>({ state: "idle" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
@@ -116,6 +120,9 @@ function CreateCard() {
     return fmtDate(d);
   }, [plan]);
   const host = typeof window !== "undefined" ? window.location.host : "tapwo.in";
+  const currency = plan?.currency_symbol || "₹";
+  const hasCustomPrice = customPrice.trim() !== "";
+  const priceCharged = hasCustomPrice ? Number(customPrice) : plan ? Number(plan.price) : 0;
 
   function set(k: keyof typeof form, v: string) {
     setForm((f) => ({ ...f, [k]: v }));
@@ -130,6 +137,7 @@ function CreateCard() {
     if (!/^[a-z0-9_-]{3,30}$/.test(form.username)) errs.username = "3–30 characters: lowercase letters, numbers, - or _.";
     if (form.password && form.password.length < 8) errs.password = "At least 8 characters, or leave empty to generate one.";
     if (check.state === "bad") errs.username = check.message ?? "This address is taken.";
+    if (hasCustomPrice && (!Number.isFinite(Number(customPrice)) || Number(customPrice) < 0)) errs.custom_price = "Enter a price of 0 or more, or leave empty for the plan price.";
     if (Object.keys(errs).length) return setErrors(errs);
 
     setSaving(true);
@@ -144,6 +152,8 @@ function CreateCard() {
           password: form.password || null,
           template_id: templateId,
           validity_plan_id: planId || null,
+          ...(hasCustomPrice ? { custom_price: Number(customPrice) } : {}),
+          show_branding: showBranding,
         },
       });
       setCreated(r.data);
@@ -226,6 +236,7 @@ function CreateCard() {
             onClick={() => {
               setCreated(null);
               setForm({ name: "", email: "", mobile: "", username: "", password: "" });
+              setCustomPrice("");
               setUsernameTouched(false);
             }}
             className="inline-flex h-11 items-center gap-2 rounded-full border border-border bg-white px-5 text-sm font-medium hover:bg-muted"
@@ -348,6 +359,32 @@ function CreateCard() {
               <CalendarClock className="h-3.5 w-3.5" />
               {expiry ? `The Admin Direct Card will expire on ${expiry}.` : "The Admin Direct Card will not expire."}
             </p>
+            <div className="mt-4 max-w-xs">
+              <Label icon={IndianRupee} htmlFor="cc-price" optional>Price charged</Label>
+              <div className="flex items-stretch overflow-hidden rounded-xl border border-border bg-white focus-within:border-[#343C22] focus-within:ring-2 focus-within:ring-[#343C22]/15">
+                <span className="flex items-center bg-muted px-3 text-sm text-muted-foreground">{currency}</span>
+                <input
+                  id="cc-price"
+                  type="number"
+                  inputMode="decimal"
+                  min={0}
+                  step="0.01"
+                  className="h-11 min-w-0 flex-1 px-3 text-sm focus:outline-none"
+                  value={customPrice}
+                  onChange={(e) => {
+                    setCustomPrice(e.target.value);
+                    setErrors((er) => ({ ...er, custom_price: "", form: "" }));
+                  }}
+                  placeholder={plan ? String(Number(plan.price)) : "0"}
+                />
+              </div>
+              <p className={cn("mt-1.5 text-xs", errors.custom_price ? "text-destructive" : "text-muted-foreground")}>
+                {errors.custom_price || "Leave empty to charge the plan's price. Enter a different amount if this card was sold at a special price."}
+              </p>
+            </div>
+            <div className="mt-4">
+              <BrandingToggle checked={showBranding} onChange={setShowBranding} />
+            </div>
           </Step>
         </div>
 
@@ -364,7 +401,8 @@ function CreateCard() {
                   ["Customer", form.name || "—"],
                   ["Admin Direct Card link", form.username ? `${host}/${form.username}` : "—"],
                   ["Design", TEMPLATES.find((t) => t.id === templateId)?.name ?? "—"],
-                  ["Plan", plan ? `${plan.name} · ${plan.currency_symbol}${Number(plan.price).toLocaleString("en-IN")}` : "No expiry"],
+                  ["Plan", plan ? plan.name : "No expiry"],
+                  ["Price", `${currency}${(Number.isFinite(priceCharged) ? priceCharged : 0).toLocaleString("en-IN")}${hasCustomPrice && plan && priceCharged !== Number(plan.price) ? " (custom)" : ""}`],
                   ["Expires", expiry ?? "Never"],
                 ].map(([k, v]) => (
                   <div key={k} className="flex justify-between gap-3">

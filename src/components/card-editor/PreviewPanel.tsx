@@ -19,6 +19,8 @@ export function PreviewPanel({ className, onEditRequest }: { className?: string;
   const lifted = useCardEditor((s) => s.liftedBlockIds);
   const contentStored = useCardEditor((s) => s.contentStored);
   const setOpenSection = useCardEditor((s) => s.setOpenSection);
+  const brandingHidden = useCardEditor((s) => s.branding.hide);
+  const partnerBrand = useCardEditor((s) => s.branding.partner);
 
   // Render from the slower-updating copy so typing stays smooth on big cards.
   const deferredContent = React.useDeferredValue(content);
@@ -39,9 +41,6 @@ export function PreviewPanel({ className, onEditRequest }: { className?: string;
     const section = target.dataset.edit ?? null;
     setOpenSection(section);
     onEditRequest?.();
-    window.requestAnimationFrame(() =>
-      document.getElementById(`panel-${section}`)?.scrollIntoView({ behavior: "smooth", block: "start" })
-    );
   };
 
   return (
@@ -55,7 +54,7 @@ export function PreviewPanel({ className, onEditRequest }: { className?: string;
       >
         <ProfileRenderer
           mode="preview"
-          profile={{ ...profile, content: deferredContent, show_branding: !deferredTheme.hide_branding }}
+          profile={{ ...profile, content: deferredContent, agent_brand: partnerBrand, show_branding: !(brandingHidden || deferredTheme.hide_branding) }}
           blocks={previewBlocks}
           templateId={templateId}
           themeTokens={deferredTheme}

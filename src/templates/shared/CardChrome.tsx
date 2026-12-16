@@ -17,7 +17,7 @@ export function CardFonts({ fonts }: { fonts: FontFamily[] }) {
 }
 
 /** Footer for cards made by an agent: "Card by {brand}", linking to the agent's page. */
-export function AgentBranding({ name, url }: { name: string; url: string }) {
+export function AgentBranding({ name, url, logoUrl, kind }: { name: string; url: string; logoUrl?: string | null; kind?: "agent" | "franchise" }) {
   return (
     <div className="flex justify-center px-5 pb-6 pt-7" data-testid="agent-branding-badge">
       <a
@@ -26,7 +26,12 @@ export function AgentBranding({ name, url }: { name: string; url: string }) {
         rel="noopener"
         className="inline-flex items-center gap-1.5 text-[12px] text-[var(--c-ink3,#6B6B76)] transition-colors hover:text-[var(--c-ink,#18181B)]"
       >
-        Card by <span className="font-semibold text-[var(--c-ink,#18181B)]">{name}</span>
+        {kind === "franchise" ? "Made with" : "Card by"}
+        {logoUrl && (
+          // eslint-disable-next-line @next/next/no-img-element -- small partner logo from their landing page
+          <img src={logoUrl} alt="" className="h-4 w-4 rounded-[4px] object-contain" />
+        )}
+        <span className="font-semibold text-[var(--c-ink,#18181B)]">{name}</span>
       </a>
     </div>
   );
